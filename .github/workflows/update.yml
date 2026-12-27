@@ -1,0 +1,33 @@
+name: Update veterans news and events
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours
+  workflow_dispatch: {}
+  push:
+    paths: ["update.py", ".github/workflows/update.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python update.py
+      - name: Save changes
+        run: |
+          git config user.name "naz-veterans-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Update news and events $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase -q && git push
