@@ -1,0 +1,65 @@
+{
+ "updated": "2026-12-27T01:56-07:00",
+ "items": [
+  {
+   "date": "2027-01-20",
+   "title": "Veteran Services Event (Black Canyon City)",
+   "town": "Black Canyon City",
+   "start": "09:00",
+   "end": "15:00",
+   "place": "VFW Post 1796, 34801 Velda Rose Rd",
+   "url": "https://www.va.gov/northern-arizona-health-care/events/93494/",
+   "source": "Northern Arizona VA"
+  },
+  {
+   "date": "2027-01-21",
+   "title": "Veteran Services Event (Camp Verde)",
+   "town": "Camp Verde",
+   "start": "09:00",
+   "end": "15:00",
+   "place": "VFW Post 6739, 277 AZ-260",
+   "url": "https://www.va.gov/northern-arizona-health-care/events/93495/",
+   "source": "Northern Arizona VA"
+  },
+  {
+   "date": "2027-01-22",
+   "title": "Veteran Services Event (Yavapai-Apache Nation)",
+   "town": "Camp Verde",
+   "start": "09:00",
+   "end": "15:00",
+   "place": "Tunli Community Building, 1520 E. Cherry Creek Rd",
+   "url": "https://www.va.gov/northern-arizona-health-care/events/93496/",
+   "source": "Northern Arizona VA"
+  },
+  {
+   "date": "2027-01-27",
+   "title": "Women Veterans Resource Day (Quartzsite)",
+   "town": "",
+   "start": "09:00",
+   "end": "15:00",
+   "place": "VFW Post 769, 305 N Central Blvd",
+   "url": "https://www.va.gov/northern-arizona-health-care/events/93677/",
+   "source": "Northern Arizona VA"
+  },
+  {
+   "date": "2027-02-04",
+   "title": "Veteran Stand Down (Parker)",
+   "town": "Parker",
+   "start": "10:00",
+   "end": "14:00",
+   "place": "VFW Post 7060, 516 S. Hopi Avenue",
+   "url": "https://www.va.gov/northern-arizona-health-care/events/93680/",
+   "source": "Northern Arizona VA"
+  },
+  {
+   "date": "2027-02-04",
+   "title": "Parker Veteran StandDown",
+   "town": "Parker",
+   "start": "10:00",
+   "end": "14:00",
+   "place": "VFW Post 7061, 516 South Hopi Ave",
+   "url": "https://connectveterans.org/event/parker-veteran-standdown/",
+   "source": "Be Connected"
+  }
+ ]
+}
