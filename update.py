@@ -7,39 +7,32 @@ A source that fails keeps its earlier items, and the problem is noted in data/st
 import datetime as dt, email.utils, html, json, re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urljoin
 import requests
 
 DATA = Path(__file__).resolve().parent / "data"
 AZ = dt.timezone(dt.timedelta(hours=-7))
 NOW = dt.datetime.now(AZ)
 TODAY = NOW.date()
-KEEP_DAYS, MAX_NEWS, PER_SOURCE = 90, 14, 4
+KEEP_DAYS, MAX_NEWS, PER_SOURCE = 120, 14, 4
 VA = "https://www.va.gov/northern-arizona-health-care/"
 S = requests.Session()
 S.headers["User-Agent"] = "NAZVeteransLocal/1.0 (+https://86326events.github.io/naz-veterans-local/)"
 
 # name, kind, address, must the headline mention veterans?
 NEWS = [
-    ("Northern Arizona VA", "html", VA + "news-releases/", r"/northern-arizona-health-care/news-releases/[a-z0-9-]{8,}/?$", False),
-    ("Northern Arizona VA", "html", VA + "stories/", r"/northern-arizona-health-care/stories/[a-z0-9-]{8,}/?$", False),
-    ("VA News", "rss", "https://news.va.gov/feed/", None, False),
-    ("Signals AZ", "rss", "https://www.signalsaz.com/tag/veterans/feed/", None, True),
-    ("Signals AZ", "rss", "https://www.signalsaz.com/feed/", None, True),
-    ("KNAU", "rss", "https://www.knau.org/knau-and-arizona-news.rss", None, True),
-    ("KNAU", "rss", "https://www.knau.org/tags/veterans.rss", None, True),
-    ("KJZZ", "rss", "https://www.kjzz.org/tags/veterans.rss", None, True),
-    ("Cronkite News", "rss", "https://cronkitenews.azpbs.org/feed/", None, True),
-    ("The Bee", "rss", "https://www.thebee.news/feed/", None, True),
-    ("Sedona Red Rock News", "rss", "https://www.redrocknews.com/feed/", None, True),
-    ("Navajo-Hopi Observer", "rss", "https://www.nhonews.com/rss/headlines/news/", None, True),
-    ("Be Connected", "rss", "https://connectveterans.org/feed/", None, False),
+    ("Northern Arizona VA", "ld", VA + "news-releases/", False),
+    ("Northern Arizona VA", "ld", VA + "stories/", False),
+    ("VA News", "rss", "https://news.va.gov/feed/", False),
+    ("Signals AZ", "rss", "https://www.signalsaz.com/tag/veterans/feed/", True),
+    ("Signals AZ", "rss", "https://www.signalsaz.com/feed/", True),
+    ("KNAU", "rss", "https://www.knau.org/knau-and-arizona-news.rss", True),
+    ("KNAU", "rss", "https://www.knau.org/tags/veterans.rss", True),
+    ("Cronkite News", "rss", "https://cronkitenews.azpbs.org/feed/", True),
 ]
 TOPIC = re.compile(r"\bveterans?\b|\bvets\b|\bVFW\b|american legion|honor flight|national guard|gold star|purple heart|code talker|camp navajo|wreaths across|memorial day|\bmilitary\b|\bVA\b|service members?", re.I)
 # "veteran coach" and the like, crime reports, and campaign stories are left out
 SKIP = re.compile(r"veteran (coach|teacher|actor|officer|deputy|journalist|quarterback|player|lawmaker|politician|educator|firefighter|leadership|team)|arrest|murder|homicide|shooting|charged|indict|assault|sentenced|obituar|candidate|campaign|election|endorse|primary race|career|residency|job fair|hiring event", re.I)
 NORTH = ["Prescott Valley", "Prescott", "Chino Valley", "Dewey-Humboldt", "Black Canyon City", "Camp Verde", "Cottonwood", "Clarkdale", "Sedona", "Flagstaff", "Bellemont", "Williams", "Page", "Tuba City", "Kayenta", "Chinle", "Window Rock", "Fort Defiance", "Winslow", "Holbrook", "Snowflake", "Show Low", "Quartzsite", "Pinetop", "Lakeside", "Springerville", "Payson", "Kingman", "Bullhead City", "Lake Havasu City", "Mohave Valley", "Fort Mohave", "Parker", "Polacca", "Whiteriver"]
-MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
 status = {}
 
 
@@ -59,16 +52,6 @@ def get(url):
 def clean(t, n=170):
     t = re.sub(r"\s+", " ", html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", t or "")))).strip()
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
-
-
-def find_date(text):
-    m = re.search(rf"({MONTH}) (\d{{1,2}}),? (20\d\d)", text)
-    if not m:
-        return None
-    try:
-        return dt.datetime.strptime(f"{m[1][:3]} {m[2]} {m[3]}", "%b %d %Y").date()
-    except ValueError:
-        return None
 
 
 def from_rss(raw):
@@ -91,31 +74,31 @@ def from_rss(raw):
         yield clean(f["title"].text if "title" in f else ""), link, d
 
 
-def from_html(base, page, pattern):
-    seen = set()
-    for m in re.finditer(r'<(a|va-link)\b([^>]*?href="([^"]+)"[^>]*)>(.*?)</\1>', page, re.S | re.I):
-        url = urljoin(base, html.unescape(m[3])).split("#")[0].split("?")[0]
-        label = re.search(r'\b(?:text|aria-label)="([^"]+)"', m[2])
-        title = clean(m[4]) or clean(label[1] if label else "")
-        if url in seen or len(title) < 18 or not re.search(pattern, url):
+def from_ld(page):
+    """Articles listed in a page's structured data, as on va.gov."""
+    for blob in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            stack = [json.loads(blob)]
+        except Exception:
             continue
-        seen.add(url)
-        near = clean(page[max(0, m.start() - 400):m.start()], 9999)
-        after = clean(page[m.end():m.end() + 700], 9999)
-        yield title, url, find_date(after) or find_date(near)
+        while stack:
+            d = stack.pop()
+            if isinstance(d, list):
+                stack += d
+            elif isinstance(d, dict):
+                stack += [v for v in d.values() if isinstance(v, (list, dict))]
+                if d.get("@type") == "NewsArticle" and d.get("url"):
+                    yield clean(d.get("headline")), d["url"], when(d["datePublished"])[0] if d.get("datePublished") else None
 
 
 def news():
     old = load("news.json", {}).get("items", [])
     first_seen = {x["url"]: x["date"] for x in old}
     out = []
-    for name, kind, url, pattern, strict in NEWS:
+    for name, kind, url, strict in NEWS:
         try:
             r = get(url)
-            if name == "Northern Arizona VA":
-                k = r.text.find("news-releases/", r.text.find("<main"))
-                print("DEBUG", url, len(r.text), [r.text[m.start()-300:m.start()+300] for m in list(re.finditer(pattern[:-3], r.text))[:3]])
-            rows = list(from_rss(r.content) if kind == "rss" else from_html(url, r.text, pattern))
+            rows = list({"rss": lambda: from_rss(r.content), "ld": lambda: from_ld(r.text)}[kind]())
             got = []
             for title, link, d in rows:
                 if not title or not re.match(r"https?://", link) or SKIP.search(title):
