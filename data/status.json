@@ -1,19 +1,14 @@
 {
- "updated": "2026-12-27T01:57-07:00",
+ "updated": "2026-12-27T01:58-07:00",
  "sources": {
   "News: Northern Arizona VA (northern-arizona-health-care/news-releas)": "ok, 10 read, 10 matched",
   "News: Northern Arizona VA (northern-arizona-health-care/stories/)": "ok, 7 read, 7 matched",
   "News: VA News (feed/)": "ok, 30 read, 29 matched",
-  "News: Signals AZ (tag/veterans/feed/)": "ok, 10 read, 7 matched",
-  "News: Signals AZ (feed/)": "ok, 10 read, 0 matched",
+  "News: Signals AZ (tag/veterans/feed/)": "failed: HTTPSConnectionPool(host='www.signalsaz.com', port=443): Max retries exceeded with url: /tag/veterans/feed/ (Caused by ConnectTimeoutError(<",
+  "News: Signals AZ (feed/)": "failed: HTTPSConnectionPool(host='www.signalsaz.com', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnecti",
   "News: KNAU (knau-and-arizona-news.rss)": "ok, 10 read, 0 matched",
   "News: KNAU (tags/veterans.rss)": "ok, 10 read, 9 matched",
-  "News: KJZZ (tags/veterans.rss)": "failed: 404 Client Error: Not Found for url: https://www.kjzz.org/tags/veterans.rss",
   "News: Cronkite News (feed/)": "ok, 15 read, 0 matched",
-  "News: The Bee (feed/)": "failed: 404 Client Error: Not Found for url: https://www.thebee.news/feed/",
-  "News: Sedona Red Rock News (feed/)": "failed: 404 Client Error: Not Found for url: https://www.redrocknews.com/feed/",
-  "News: Navajo-Hopi Observer (rss/headlines/news/)": "failed: 429 Client Error: Too Many Requests for url: https://www.nhonews.com/rss/headlines/news/",
-  "News: Be Connected (feed/)": "ok, 10 read, 10 matched",
   "Events: Northern Arizona VA": "ok, 5 pages, 5 upcoming",
   "Events: Be Connected": "ok, 1 in northern Arizona"
  }
