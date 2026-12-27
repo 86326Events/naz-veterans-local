@@ -1,33 +1,20 @@
-name: Update veterans news and events
-
+name: Source test
 on:
-  schedule:
-    - cron: "23 */6 * * *"   # every 6 hours
-  workflow_dispatch: {}
   push:
-    paths: ["update.py", ".github/workflows/update.yml"]
-
+    branches: [auto-update]
 permissions:
   contents: write
-
-concurrency:
-  group: update
-  cancel-in-progress: false
-
 jobs:
-  update:
+  t:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install requests
-      - run: python update.py
-      - name: Save changes
-        run: |
-          git config user.name "naz-veterans-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || git commit -m "Update news and events $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase -q && git push
+        with: {python-version: "3.12"}
+      - run: pip install -r quartz/requirements.txt && cd quartz && python scripts/update.py --places
+      - run: |
+          cd quartz; for u in "https://www.desertmessenger.com/feed/" "https://desertmessenger.com/feed" "https://www.havasunews.com/parker_pioneer/news/" "https://www.parkerpioneer.net/search/?f=rss&t=article&l=25" "https://www.ci.quartzsite.az.us/rss.php" "https://www.ci.quartzsite.az.us/calendar.php" "https://quartzsitetourism.com/feed/" "https://quartzsitetourism.com/events/" "https://quartzsitechamber.com/feed/" "https://www.lapaznews.com/feed/" "https://www.co.la-paz.az.us/rss.aspx"; do echo "PROBE $u $(curl -sL -m 25 -o /tmp/x -w '%{http_code} %{content_type} %{size_download}' "$u")"; done
+          curl -sL https://www.ci.quartzsite.az.us/calendar.php | grep -oiE "[a-z0-9_/.:-]*(ical|\.ics|json|ajax|calendar)[a-z0-9_/.?=&-]*" | sort | uniq -c | sort -rn | head -40 | sed 's/^/CAL /'
+      - run: |
+          git config user.name t; git config user.email actions@users.noreply.github.com
+          git add quartz/site/data; git commit -qm "test data"; git push
