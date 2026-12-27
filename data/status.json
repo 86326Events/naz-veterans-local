@@ -1,0 +1,15 @@
+{
+ "updated": "2026-12-27T01:58-07:00",
+ "sources": {
+  "News: Northern Arizona VA (northern-arizona-health-care/news-releas)": "ok, 10 read, 10 matched",
+  "News: Northern Arizona VA (northern-arizona-health-care/stories/)": "ok, 7 read, 7 matched",
+  "News: VA News (feed/)": "ok, 30 read, 29 matched",
+  "News: Signals AZ (tag/veterans/feed/)": "failed: HTTPSConnectionPool(host='www.signalsaz.com', port=443): Max retries exceeded with url: /tag/veterans/feed/ (Caused by ConnectTimeoutError(<",
+  "News: Signals AZ (feed/)": "failed: HTTPSConnectionPool(host='www.signalsaz.com', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnecti",
+  "News: KNAU (knau-and-arizona-news.rss)": "ok, 10 read, 0 matched",
+  "News: KNAU (tags/veterans.rss)": "ok, 10 read, 9 matched",
+  "News: Cronkite News (feed/)": "ok, 15 read, 0 matched",
+  "Events: Northern Arizona VA": "ok, 5 pages, 5 upcoming",
+  "Events: Be Connected": "ok, 1 in northern Arizona"
+ }
+}
