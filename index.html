@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAZ Veterans Local</title>
+<meta name="claude:search" content="Bright community website for veterans and military families in northern Arizona. Browse upcoming military and veteran events by town, see all six service branches, find VA clinics, posts, forts and memorials, and play a trivia quiz. Colorful sky, mountains and jet trails; similar to a small-town community portal or events calendar.">
+<meta name="description" content="Veteran and military events, places, activities and help across northern Arizona.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a3a);--ink:light-dark(#0f2350,#f2f6ff);--soft:light-dark(#44547c,#b9c6e6);--card:light-dark(#fff,#16284f);--line:light-dark(#cfdcf2,#31487c);--link:light-dark(#0b5fb0,#7cc8ff);--sun:#ffd02e;--red:#d3202f;--navy:#0f2350;
+--sunbg:light-dark(#ffd02e,#4a3a00);--skybg:light-dark(#c4ecff,#0d3358);--corbg:light-dark(#ffdccb,#4a1f1c);--t:"Saira Stencil One","Arial Black",Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--t);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(30px,5vw,46px)}h3{font-size:20px;line-height:1.2;margin:0;font-weight:700}p{margin:0}
+a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid #ff6a13;outline-offset:2px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.lead{max-width:62ch;margin:12px 0 26px;font-size:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:99px;border:0;background:var(--red);color:#fff;font:600 17px Outfit,sans-serif;text-decoration:none;cursor:pointer}.btn.y{background:var(--sun);color:var(--navy)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{background:var(--card);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:7px}.card .s{color:var(--soft);font-size:15.5px}.card .f{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:600;font-size:16px}.card .f a{padding:6px 0}
+input,select,textarea{font:16px Outfit,sans-serif;min-height:46px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}label{font-weight:600;font-size:15px;display:grid;gap:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.help{background:var(--red);color:#fff;text-align:center;padding:9px 16px;font-weight:600;font-size:16px}.help a{color:#fff}
+header{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff}header .in{display:flex;align-items:center;gap:6px 22px;padding:8px max(16px,2vw);flex-wrap:wrap}
+.logo{font:400 21px var(--t);color:#fff;text-decoration:none;display:flex;gap:9px;align-items:center}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;flex:1 1 300px}nav a{flex:none;color:#fff;text-decoration:none;padding:9px 12px;border-radius:99px;font-weight:500}nav a:hover{background:#ffffff26}
+@media(min-width:900px){nav{justify-content:flex-end}}
+.hero{background:linear-gradient(#0a7fd0,#35b8ee 55%,#ffe08a);color:#fff;position:relative}
+.hero .in{padding:clamp(28px,5vw,60px) max(5vw,16px) 0;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,7vw,68px);max-width:13ch;color:#fff}.hero p{font-size:clamp(18px,2.2vw,21px);max-width:44ch;margin:14px 0 20px;font-weight:500;color:#06204a}
+.hero .b{display:flex;flex-wrap:wrap;gap:10px}.hero svg{display:block;width:100%;height:clamp(300px,40vw,540px);margin-top:-30px}
+@media(min-width:900px){.hero svg{margin-top:-190px}}
+</style>
+<div class="help">Veterans Crisis Line: call <a href="tel:988">988</a> then press 1, or text <a href="sms:838255">838255</a>. Free, day and night.</div>
+<header><div class="in"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1l4 9.500 10 .8-7.600 6.600 2.400 9.900L15 22.500 6.200 27.800l2.400-9.900L1 11.300l10-.8z" fill="#ffd02e"/></svg>NAZ Veterans Local</a>
+<nav aria-label="Main"><a href="#events">Events</a><a href="#branches">Branches</a><a href="#places">Places</a><a href="#activities">Activities</a><a href="#benefits">Get help</a><a href="#trivia">Trivia</a><a href="#submit">Submit</a></nav></div></header>
+<section class="hero" id="top"><div class="in"><h1>Northern Arizona salutes you</h1><p>Events, places, good times and real help for everyone who served, and the families who served with them.</p><div class="b"><a class="btn" href="#events">See what's coming up</a><a class="btn y" href="#benefits">Get help</a></div></div>
+<svg viewBox="0 0 1440 540" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Six jets trailing the colors of six service branches over snowy peaks, pines and red rocks">
+<defs><linearGradient id="pk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7d8fe0"/><stop offset="1" stop-color="#4a4fae"/></linearGradient><linearGradient id="rr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8a4a"/><stop offset="1" stop-color="#d43d2a"/></linearGradient>
+<g id="jet"><path d="M46 0 16-6 2-24-6-24 0-6-20-5-28-13-34-13-30 0-34 13-28 13-20 5 0 6-6 24 2 24 16 6z" fill="#fff"/><path d="M46 0 16 6 2 24-6 24 0 6-20 5-28 13-34 13-30 0z" fill="#b9cdea"/><ellipse cx="22" cy="0" rx="8" ry="2.600" fill="#0f2350"/></g></defs>
+<circle cx="1010" cy="300" r="120" fill="#fff3b0" opacity=".55"/><circle cx="1010" cy="300" r="84" fill="#ffd02e"/>
+<g id="trails"></g>
+<path d="M330 460 520 330 640 270 720 225 790 262 850 205 905 170 960 215 1030 250 1130 320 1330 460z" fill="url(#pk)"/>
+<path d="M905 170 960 215 1030 250 1130 320 1330 460H980L930 330 950 260z" fill="#3d3f97"/>
+<path d="M640 270 720 225 790 262 850 205 905 170 960 215 1005 238 965 262 940 240 905 275 868 246 830 292 790 280 745 305 715 268 672 300z" fill="#fff"/><path d="M905 170 960 215 1005 238 965 262 940 240 918 262z" fill="#cfdaf7"/>
+<path d="M0 430Q200 360 420 415T860 405 1440 380V540H0z" fill="#2f9e63"/>
+<path d="M1120 540V400L1140 392V330L1165 322 1172 262 1200 258 1206 300 1232 304V350L1262 356V300L1290 292 1296 240 1330 236 1336 296 1370 304V372L1440 390V540z" fill="url(#rr)"/>
+<path d="M1200 258 1206 300 1232 304V350L1262 356V540H1210zM1330 236 1336 296 1370 304V372L1440 390V540H1350z" fill="#a82a26"/><path d="M1140 360H1232M1262 335H1370M1120 425H1440" stroke="#ffc08a" stroke-width="5" opacity=".6"/>
+<g id="pines"></g>
+<path d="M0 500Q360 462 760 492T1440 478V540H0z" fill="#12613f"/>
+<g><rect x="796" y="300" width="7" height="200" fill="#e8eefb"/><circle cx="799.500" cy="298" r="7" fill="#ffd02e"/><g id="flag" transform="translate(803 306)"></g></g>
+</svg></section>
+
+<style>
+#next{background:var(--navy);color:#fff}#next .in{padding:22px max(5vw,16px);display:grid;gap:14px 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}#next b{font:400 38px/1 var(--t);color:var(--sun);display:block}#next span{font-size:16px}
+.fil{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-bottom:20px}
+.mo{font:400 24px var(--t);margin:26px 0 10px}.ev{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;padding:14px 0;border-top:2px solid var(--line)}
+.d{border-radius:14px;color:#fff;text-align:center;padding:8px 4px;align-self:start;font-weight:600;font-size:14px;line-height:1.2}.d b{display:block;font:400 32px/1.05 var(--t)}
+.ev .s{color:var(--soft)}.tag{display:inline-block;border-radius:99px;padding:2px 11px;font-size:14px;font-weight:600;color:#fff;margin-right:6px}.ev .l{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:600}.ev .l a{padding:5px 0}
+@media(min-width:900px){#list .ev{grid-template-columns:86px minmax(0,1fr) auto;align-items:center}.ev .l{flex-direction:column;text-align:right}}
+</style>
+<section id="next" aria-label="At a glance"><div class="in" id="glance"></div></section>
+<section class="band" id="events"><div class="in"><h2>Upcoming events</h2><p class="lead">Every dated listing links to its source. Times are Arizona time. Call or check the link before a long drive, because plans change.</p>
+<div class="fil"><label>Town<select id="f-town"></select></label><label>Type<select id="f-type"></select></label><label>When<select id="f-when"><option value="400">Any date</option><option value="31">Next 31 days</option><option value="92">Next 3 months</option></select></label><label>Search<input id="f-q" type="search" placeholder="Golf, coffee, VFW"></label></div>
+<div id="list" aria-live="polite"></div></div></section>
+
+<section class="band" style="background:var(--corbg)"><div class="in"><h2>Yearly favorites to watch for</h2><p class="lead">These have been held before, but we found no confirmed 2027 date and time yet. The last known details are shown so you know what to look for.</p><div class="grid" id="annual"></div></div></section>
+
+<style>
+#branches{background:var(--sunbg)}.br{color:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}.br h3{font:400 28px/1.05 var(--t)}.br svg{position:absolute;right:-14px;top:-12px;width:120px;opacity:.3}.br p{font-size:16px}.br .m{font-weight:700;font-size:17px}.br .c{margin-top:auto;padding-top:8px;font-weight:600}.br a{color:#fff;font-weight:600}
+</style>
+<section class="band" id="branches"><div class="in"><h2>Six branches, one community</h2><p class="lead">Each branch has a story in northern Arizona, and a birthday worth a cake.</p><div class="grid" id="brs" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div><p style="margin-top:18px;font-weight:500">National Guard and Reserve members, this is your site too. The Guard's birthday is December 13, and the Arizona Army National Guard trains at Camp Navajo, just west of Flagstaff.</p></div></section>
+
+<style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.chips button{font:600 16px Outfit,sans-serif;min-height:44px;padding:6px 17px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}</style>
+<section class="band" id="places" style="background:var(--skybg)"><div class="in"><h2>Places to know</h2><p class="lead">Forts and memorials to visit, posts where you'll find company, and the clinics and offices that serve the region.</p><div class="chips" id="pc" role="group" aria-label="Filter places"></div><div class="grid" id="pl"></div></div></section>
+
+<style>.act{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.act div{padding:16px 0;border-top:4px solid var(--c)}.act p{color:var(--soft);margin-top:5px}</style>
+<section class="band" id="activities"><div class="in"><h2>Get out and do something</h2><p class="lead">Easy ways to have fun, meet other veterans or bring the kids.</p><div class="act">
+<div style="--c:#5d8a2f"><h3>Visit the parks free</h3><p>Veterans, current military and Gold Star families can get a free <a href="https://www.nps.gov/planyourvisit/veterans-and-gold-star-families-free-access.htm" target="_blank" rel="noopener">Military Pass</a>. Use it at Grand Canyon, Petrified Forest, Montezuma Castle, Wupatki and Sunset Crater.</p></div>
+<div style="--c:#1d7fd0"><h3>Golf with veterans</h3><p>The <a href="https://vgagolf.org/state-events/" target="_blank" rel="noopener">Veteran Golfers Association</a> lists spring rounds in Sedona and Payson. They're on the calendar above.</p></div>
+<div style="--c:#d3202f"><h3>Dance in Flagstaff</h3><p>American Legion Post 3 teaches country line dancing downtown, then opens the floor. No partner needed for a line dance.</p></div>
+<div style="--c:#e85a00"><h3>Share a coffee</h3><p>Free coffee and donuts for veterans and active duty every Wednesday morning in Show Low.</p></div>
+<div style="--c:#5a3fd6"><h3>Look up</h3><p>Flagstaff was the first International Dark Sky City. Take in the stars at Lowell Observatory, a fine outing for Space Force families.</p></div>
+<div style="--c:#123a8c"><h3>Get on the water</h3><p>Lake Havasu, Lake Powell and the Colorado River are calling. Ask the <a href="https://www.cgaux.org/" target="_blank" rel="noopener">Coast Guard Auxiliary</a> about free vessel safety checks and boating classes.</p></div>
+<div style="--c:#5d8a2f"><h3>Volunteer</h3><p>Lay wreaths each December with <a href="https://www.wreathsacrossamerica.org/" target="_blank" rel="noopener">Wreaths Across America</a>, or drive veterans to appointments through the <a href="https://www.dav.org/get-help-now/medical-transportation/" target="_blank" rel="noopener">DAV network</a>.</p></div>
+<div style="--c:#1d7fd0"><h3>Save the stories</h3><p>Record a veteran's memories for the Library of Congress <a href="https://www.loc.gov/programs/veterans-history-project/" target="_blank" rel="noopener">Veterans History Project</a>. A great project for grandkids.</p></div>
+<div style="--c:#d3202f"><h3>Drive a history loop</h3><p>Start at the Rough Rider monument in Prescott, stop at the Freedom Rock in Prescott Valley, then finish at Fort Verde in Camp Verde.</p></div>
+</div></div></section>
+
+<style>#benefits{background:#b81827;color:#fff}#benefits a{color:#fff}.num{display:grid;gap:14px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-bottom:34px}.num b{display:block;font:400 28px/1.15 var(--t);color:var(--sun)}.num b a{color:var(--sun)!important;text-decoration:none}.num div{border-top:2px solid #ffffff55;padding-top:12px}
+#benefits details{border-top:2px solid #ffffff55;padding:13px 0}#benefits summary{font-weight:700;font-size:19px;cursor:pointer;min-height:32px}#benefits details p{max-width:70ch;padding-top:6px}</style>
+<section class="band" id="benefits"><div class="in"><h2>Get help, no runaround</h2><p class="lead">You don't have to be in crisis to call. If you're not sure who to ask, start with Be Connected.</p><div class="num" id="nums"></div>
+<details open><summary>I've never signed up for VA health care</summary><p>Find your DD214, then apply at <a href="https://www.va.gov/health-care/how-to-apply/" target="_blank" rel="noopener">va.gov</a>, call the Prescott VA, or walk into one of the January VA service events in Camp Verde or Black Canyon City.</p></details>
+<details><summary>I lost my DD214</summary><p>Request a free copy from the National Archives at <a href="https://www.archives.gov/veterans/military-service-records" target="_blank" rel="noopener">archives.gov</a>. You never need to pay a company for it.</p></details>
+<details><summary>I want to file or fix a disability claim</summary><p>Accredited service officers help for free. Book a state benefits counselor, or ask your local American Legion, VFW or DAV. Be careful with anyone who charges a fee to file a first claim. <a href="https://www.va.gov/get-help-from-accredited-representative/" target="_blank" rel="noopener">Find someone accredited</a>.</p></details>
+<details><summary>I need dental care the VA won't cover</summary><p>Be Connected lists a DAV East Valley Chapter 8 program that offers eligible Arizona veterans up to $500, paid to the dentist after approval. The listing is dated January 31, 2027. <a href="https://connectveterans.org/event/dav-dental/" target="_blank" rel="noopener">See the details</a>.</p></details>
+<details><summary>I'm caring for a veteran, or I've lost one</summary><p>The Caregiver Support Line helps family caregivers. Vet Centers offer free grief counseling to families after a death on active duty. For burial benefits, call either cemetery listed under Places.</p></details>
+<details><summary>I'm moving here or leaving the service</summary><p>Update your address with the VA, ask the Arizona MVD about a veteran designation on your license, and stop by a local post. For work and training, try <a href="https://www.azatwork.com/" target="_blank" rel="noopener">ARIZONA@WORK</a> and ask for veteran services.</p></details></div></section>
+
+<style>#trivia{background:var(--sunbg)}#qz{background:var(--card);border-radius:22px;padding:clamp(18px,4vw,34px);max-width:820px}#qz button.o{display:block;width:100%;text-align:left;font:500 17px Outfit,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;min-height:48px;cursor:pointer}#qz .ok{background:#1f7a48!important;color:#fff!important;border-color:#1f7a48!important}#qz .no{background:var(--red)!important;color:#fff!important}#qz .w{margin:16px 0;font-weight:500}</style>
+<section class="band" id="trivia"><div class="in"><h2>Mess hall trivia</h2><p class="lead">Six questions, one bragging right.</p><div id="qz" aria-live="polite"></div></div></section>
+
+<style>#submit form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));max-width:900px}#submit .w{grid-column:1/-1}pre{white-space:pre-wrap;background:var(--skybg);padding:16px;border-radius:14px;font:16px/1.5 Outfit,sans-serif;max-width:900px}footer{background:var(--navy);color:#fff}footer a{color:var(--sun)}footer p{max-width:75ch;margin-top:10px}</style>
+<section class="band" id="submit"><div class="in"><h2>Add your event</h2><p class="lead">Post breakfast, fundraiser ride, memorial service, reunion: if it's for veterans in northern Arizona, it belongs here.</p>
+<form id="sf"><label>Event name<input id="s-name" required></label><label>Date<input id="s-date" type="date" required></label><label>Time<input id="s-time" placeholder="10 am to 2 pm"></label><label>Place and town<input id="s-place" required></label><label>Your email, phone or a link<input id="s-link"></label><label class="w">What should people know?<textarea id="s-note" rows="3"></textarea></label><div hidden><label>Leave this empty<input id="s-hp" tabindex="-1" autocomplete="off"></label></div><div class="w"><button class="btn" id="s-go">Send my event</button></div></form><div id="so" aria-live="polite" style="margin-top:18px"></div></div></section>
+<footer class="band"><div class="in"><h2>NAZ Veterans Local</h2><p>An independent community site for northern Arizona. It isn't run or endorsed by the Department of Veterans Affairs, the Department of Defense, any service branch or any veterans organization.</p><p>Events last checked December 27, 2026. More calendars worth checking: <a href="https://www.va.gov/northern-arizona-health-care/events/" target="_blank" rel="noopener">Northern Arizona VA</a>, <a href="https://connectveterans.org/events/" target="_blank" rel="noopener">Be Connected</a>, <a href="https://azveterans.com/events" target="_blank" rel="noopener">AZVeterans.com</a> and <a href="https://flagstaff365.com/" target="_blank" rel="noopener">Flagstaff365</a>.</p><p>To those who didn't come home: we remember.</p></div></footer>
+
+<script>{
+// ===== SITE OWNER: put the email address that should receive event submissions here =====
+const CONTACT='geicoflagstaff@gmail.com';
+// Paste the Google Apps Script web app address (it ends in /exec) between the quotes:
+const ENDPOINT='https://script.google.com/macros/s/AKfycby5J6LX-eCBzfAMmP8L6Qz3vtIMJPWzqPp7ssM7mKG142pXuQqoNErCw0eq5XXIpKoK/exec';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const C={army:'#4a7023',navy:'#123a8c',air:'#1670b8',mar:'#c01c2a',cg:'#c24a00',sf:'#5a3fd6'};
+// hero art
+$('trails').innerHTML=Object.values(C).map((c,i)=>{const y=44+i*30,x=1300-Math.abs(i-2.5)*46;const col=['#7ac943','#123a8c','#fff','#e8323c','#ff7a1a','#7a5cff'][i];return `<path d="M-20 ${y+230}Q${x*.55} ${y+150} ${x-30} ${y+8}" fill="none" stroke="${col}" stroke-width="13" opacity=".9"/><use href="#jet" transform="translate(${x} ${y}) rotate(-13) scale(.85)"/>`}).join('');
+$('pines').innerHTML=[[40,1.3],[120,1],[190,1.45],[280,.9],[360,1.15],[450,.8],[540,1],[640,.75],[960,.8],[1050,1.05]].map(([x,s])=>`<g transform="translate(${x} 505) scale(${s})"><rect x="-5" y="-20" width="10" height="26" fill="#7a4326"/><path d="M0-130 26-84H14L38-48H20L48-10H-48L-20-48H-38L-14-84H-26z" fill="#1c7a4c"/><path d="M0-130 26-84H14L38-48H20L48-10H6z" fill="#0f5636"/></g>`).join('');
+$('flag').innerHTML=Array.from({length:13},(_,i)=>`<path d="M0 ${i*6}q38-10 75 0t75 0v6q-38 10-75 0t-75 0z" fill="${i%2?'#fff':'#d3202f'}"/>`).join('')+'<path d="M0 0q32-8 62-2v42q-30-6-62 2z" fill="#123a8c"/>'+Array.from({length:20},(_,i)=>`<circle cx="${7+i%5*12}" cy="${3+(i/5|0)*10}" r="1.900" fill="#fff"/>`).join('');
+
+// dates are Arizona dates as yyyy-mm-dd
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix'}).format(new Date());
+const D=s=>new Date(s+'T12:00:00Z'),fm=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o}),gap=s=>Math.round((D(s)-D(today))/864e5),add=(s,n)=>new Date(+D(s)+n*864e5).toISOString().slice(0,10);
+const T={Benefits:'#c01c2a',Social:'#c24a00',Sports:'#1670b8',Community:'#5a3fd6',Observance:'#123a8c'};
+const F='https://flagstaff365.com/event/',VA='https://www.va.gov/northern-arizona-health-care/events/',P3='American Legion Post 3, 204 W Birch Ave',G='https://vgagolf.org/state-events/',BC='https://connectveterans.org/event/';
+const vs='Meet VA staff, learn about programs and enroll for benefits. Free.';
+// [date, title, town, type, start, end, place, note, link]
+const E=[
+['2027-01-14','Country line dancing','Flagstaff','Social','19:00','22:00',P3,'Instruction, then open dancing. Bring your boots.',F+'bi-weekly-line-dancing/'],
+['2027-01-20','VA veteran services event','Black Canyon City','Benefits','09:00','15:00','VFW Post 1796',vs,VA],
+['2027-01-21','VA veteran services event','Camp Verde','Benefits','09:00','15:00','VFW Post 6739, 277 AZ-260',vs,VA],
+['2027-01-22','VA veteran services event','Camp Verde','Benefits','09:00','15:00','Tunlii community building',vs,VA],
+['2027-02-04','Parker Veteran StandDown','Parker','Benefits','10:00','14:00','VFW Post 7061, 516 S Hopi Ave','Services and resources in one stop. Free. Just down the river from Lake Havasu.',BC+'parker-veteran-standdown/'],
+['2027-04-17','Veteran Golfers Association round','Sedona','Sports','','','Oakcreek Golf Club','Prepaid. Log in to the VGA site for tee times.',G],
+['2027-04-18','Veteran Golfers Association round','Sedona','Sports','','','Sedona Golf Resort','Prepaid. Log in to the VGA site for tee times.',G],
+['2027-05-03','Veteran Golfers Association round','Payson','Sports','','','The Rim Golf Club','Prepaid. Log in to the VGA site for tee times.',G],
+['2027-05-04','Veteran Golfers Association round','Payson','Sports','','','The Club at Chaparral Pines','Prepaid. Log in to the VGA site for tee times.',G],
+['2027-05-15','Steps for Vets 5K: run, walk, roll','Prescott','Sports','09:00','09:00','Founding Fathers Collective, 218 N Granite St','Registration opens at 8 am, race at 9. Supports U.S.VETS Prescott.','https://honor.usvets.org/event/steps-for-vets-prescott/e848965'],
+['2027-07-04','Red, White and Blue Parade and FreedomFest','Show Low','Community','09:00','21:00','Downtown Show Low','Parade, splash zone, family fun and fireworks. Free.','https://www.lake.com/events/courtesy-of-the-red-white-and-blue-parade-freedomfest/'],
+['2027-11-06','21st Havasu Classics Veterans Car Show','Lake Havasu City','Community','','','Windsor 3, Lake Havasu State Park','Classic cars raising money for local veterans. Registration is due to open June 1.','https://havasuclassics.com/']];
+for(const d of['2027-01-12','2027-02-09','2027-03-09'])E.push([d,'County Bookmobile at the Veteran Home','Flagstaff','Community','12:40','13:40','Arizona State Veteran Home, 2100 N Gemini Rd','Browse and borrow with a Flagstaff library card. Free.',F+'coconino-county-bookmobile-stop-veterans-home-8/']);
+for(let d='2026-12-28';d<='2027-01-25';d=add(d,7))E.push([d,'Monday night football at the Legion','Flagstaff','Social','16:00','22:00',P3,'Watch the game with Post 3.',F+'monday-night-footaball/']);
+for(const d of['2027-01-21','2027-01-28'])E.push([d,'Thursday night football at the Legion','Flagstaff','Social','16:00','22:00',P3,'Doors open at 4 pm. Veterans, friends and family welcome.',F+'thursday-night-football-at-american-legion-mark-a-moore-post-3/']);
+for(let d='2026-12-30';d<='2027-02-17';d=add(d,7))E.push([d,'Veterans Coffee Time','Show Low','Social','09:00','10:00','Turn of the Card Community Center, 301 E McNeil','Free coffee and donuts for veterans and active duty.','https://azveterans.com/events/city/show-low']);
+const O=[['2027-01-16','Operation Desert Storm began, 1991'],['2027-01-27','Paris Peace Accords signed, 1973'],['2027-02-03','Four Chaplains Day'],['2027-02-19','Battle of Iwo Jima began, 1945'],['2027-03-29','National Vietnam War Veterans Day'],['2027-05-15','Armed Forces Day'],['2027-05-31','Memorial Day'],['2027-06-06','D-Day, 1944'],['2027-06-12','Women Veterans Day'],['2027-06-14','Flag Day and the Army birthday'],['2027-08-04','Coast Guard birthday'],['2027-08-07','Purple Heart Day'],['2027-08-14','Navajo Code Talkers Day'],['2027-09-17','National POW/MIA Recognition Day'],['2027-09-18','Air Force birthday'],['2027-10-13','Navy birthday'],['2027-11-10','Marine Corps birthday'],['2027-11-11','Veterans Day'],['2027-12-07','Pearl Harbor Remembrance Day'],['2027-12-13','National Guard birthday'],['2027-12-20','Space Force birthday']];
+for(const[d,t]of O)E.push([d,t,'All towns','Observance','','','','A day to remember or celebrate, wherever you are.','']);
+E.sort((a,b)=>(a[0]+a[4]).localeCompare(b[0]+b[4]));
+const up=E.filter(e=>e[0]>=today),real=up.filter(e=>e[3]!='Observance');
+const t12=t=>{const[h,m]=t.split(':');return(h%12||12)+(m=='00'?'':':'+m)+(h<12?' am':' pm')};
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const ext='target="_blank" rel="noopener"';
+const gcal=e=>{const c=e[0].replace(/-/g,''),z=t=>c+'T'+t.replace(':','')+'00';return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e[1])+'&dates='+(e[4]?z(e[4])+'/'+z(e[5]):c+'/'+add(e[0],1).replace(/-/g,''))+'&ctz=America/Phoenix&location='+encodeURIComponent(e[6]?e[6]+', '+e[2]+', AZ':'')+'&details='+encodeURIComponent(e[8])};
+const n=real.find(e=>e[3]!='Social')||real[0],mem=O.find(o=>o[0]>=today);
+$('glance').innerHTML=(n?`<div><b>${gap(n[0])?gap(n[0])+(gap(n[0])==1?' day':' days'):'Today'}</b><span>${gap(n[0])?'until ':''}${esc(n[1])}, ${esc(n[2])}</span></div>`:'')+`<div><b>${real.length} dates</b><span>on the calendar in ${new Set(real.map(e=>e[2])).size} towns</span></div>`+(mem?`<div><b>${fm(mem[0],{month:'short',day:'numeric'})}</b><span>${esc(mem[1])}</span></div>`:'');
+const opt=(a,l)=>`<option value="">${l}</option>`+[...new Set(a)].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+$('f-town').innerHTML=opt(real.map(e=>e[2]),'All towns');$('f-type').innerHTML=opt(up.map(e=>e[3]),'All types');
+let full=false;const list=()=>{const a=$('f-town').value,b=$('f-type').value,w=+$('f-when').value,q=$('f-q').value.toLowerCase();let m='';
+const r=up.filter(e=>(!a||e[2]==a)&&(!b||e[3]==b)&&gap(e[0])<=w&&(!q||e.join(' ').toLowerCase().includes(q)));
+$('list').innerHTML=(full?r:r.slice(0,14)).map(e=>{const k=fm(e[0],{month:'long',year:'numeric'}),h=k!=m?`<h3 class="mo">${m=k}</h3>`:'';return h+`<article class="ev"><div class="d" style="background:${T[e[3]]}">${fm(e[0],{weekday:'short'})}<b>${fm(e[0],{day:'numeric'})}</b>${fm(e[0],{month:'short'})}</div><div><h3>${esc(e[1])}</h3><p style="margin:5px 0"><span class="tag" style="background:${T[e[3]]}">${e[3]}</span>${e[3]=='Observance'?'':`<strong>${esc(e[2])}</strong>${e[4]?', '+t12(e[4])+(e[1].startsWith('Steps')?'':' to '+t12(e[5])):', see link for time'}`}</p><p class="s">${esc(e[6]?e[6]+'. ':'')}${esc(e[7])}</p></div><div class="l">${e[8]?`<a href="${e[8]}" ${ext}>Details</a>`:''}<a href="${esc(gcal(e))}" ${ext}>Add to Google Calendar</a></div></article>`}).join('')||'<p>Nothing matches. Try another town or clear the search.</p>';if(!full&&r.length>14)$('list').insertAdjacentHTML('beforeend',`<button type="button" class="btn" id="more" style="margin-top:18px">Show all ${r.length} dates</button>`)};
+$('list').addEventListener('click',e=>{if(e.target.id=='more'){full=true;list()}});
+for(const i of['f-town','f-type','f-when','f-q'])$(i).addEventListener('input',list);
+
+$('annual').innerHTML=[
+['January','VA services at NAU','Flagstaff','Held January 30, 2026, at the NAU Veteran Success Center, 1050 S Knoles Dr.',VA+'85425/'],
+['February','VA services at American Legion Post 81','Lake Havasu City','Held February 10, 2026, with a mobile medical clinic.',VA+'85426/'],
+['March','Vietnam Veterans recognition ceremony','Prescott','Held March 27, 2026, 10 to 11 am, at the Prescott VA.','https://prescottenews.com/2026/03/21/prescott-va-to-host-vietnam-veterans-commemoration-on-march-27/'],
+['March','VA services at VFW Post 10386','Kingman','Held March 27, 2026, with a mobile medical clinic.','https://discover.va.gov/events/veterans-services-event-kingman-vfw-post-10386/'],
+['Date varies','Havasu Heroes Memorial Golf Tournament','Lake Havasu City','Honors SSgt. Billy Harrell, USMC. Proceeds go to local veterans.','https://www.golakehavasu.com/events/havasu-heroes-memorial-golf-tournament/'],
+['August','White Mountain Veteran StandDown','Show Low','Held August 8, 2026, 10 am to 2 pm, at the Show Low Elks Lodge.',BC+'white-mountain-veteran-standdown-2/'],
+['November 11','Prescott Veterans Day Parade','Prescott','Downtown, past the Yavapai County Courthouse.','https://www.helloprescott.com/events'],
+['November 11','Veterans Day Parade and ceremony','Lake Havasu City','In 2026: 9 am on McCulloch Blvd, then a ceremony at Wheeler Park.','https://www.golakehavasu.com/events/veterans-day-parade1/'],
+['November','Paul Walsh Veterans Day Parade','Bullhead City','An annual city gathering on the Colorado River.','https://www.bullheadcity.com/']
+].map(a=>`<article class="card"><strong style="color:light-dark(#b81827,#ffb3a0)">${a[0]}</strong><h3>${a[1]}</h3><p>${a[2]}</p><p class="s">${a[3]}</p><div class="f"><a href="${a[4]}" ${ext}>Past details</a></div></article>`).join('');
+
+const ic={army:'<path d="M50 5l13 30 33 3-25 21 8 32-29-17-29 17 8-32L4 38l33-3z"/>',navy:'<path d="M50 6a11 11 0 0 0-5 21v7H30v9h15v38c-14-2-23-11-25-23l8 4-12-19L6 62l8-2c4 21 19 33 36 35 17-2 32-14 36-35l8 2-10-19-12 19 8-4c-2 12-11 21-25 23V43h15v-9H55v-7A11 11 0 0 0 50 6z"/>',air:'<path d="M50 30l10 14 36-22-8 22-30 20-8 26-8-26-30-20-8-22 36 22z"/>',mar:'<circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="8"/><path d="M12 50h76M50 12c-24 22-24 54 0 76 24-22 24-54 0-76" fill="none" stroke="#fff" stroke-width="7"/>',cg:'<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-width="17" stroke-dasharray="36 16"/>',sf:'<path d="M50 5 86 92 50 72 14 92z"/><ellipse cx="50" cy="52" rx="46" ry="13" fill="none" stroke="#fff" stroke-width="5" transform="rotate(-20 50 52)"/>'};
+$('brs').innerHTML=[['army','Army',1775,'06-14','This We\'ll Defend','Army posts shaped this region. Walk officers\' row at Fort Verde in Camp Verde, or see the Fort Whipple story on the Prescott VA grounds.','https://www.army.mil/'],['navy','Navy',1775,'10-13','Forged by the Sea','The Navy runs an observatory in the pines west of Flagstaff. Sailors tracked the stars at sea, and the Navy still does it from here.','https://www.navy.mil/'],['air','Air Force',1947,'09-18','Aim High','In World War II about 35,000 airmen trained at Kingman Army Airfield, a giant aerial gunnery school beside Route 66.','https://www.af.mil/'],['mar','Marine Corps',1775,'11-10','Semper Fidelis','Navajo Marines turned their language into a code that was never broken. Honor them at the Navajo Veterans Memorial Park in Window Rock.','https://www.marines.mil/'],['cg','Coast Guard',1790,'08-04','Semper Paratus','Desert, yes, but we have big water. Auxiliary volunteers teach safe boating around the country, including inland lakes and rivers.','https://www.uscg.mil/'],['sf','Space Force',2019,'12-20','Semper Supra','The newest branch fits right in. Apollo astronauts, many of them military pilots, trained in the cinder fields near Flagstaff and at Meteor Crater.','https://www.spaceforce.mil/']].map(b=>{let y=+today.slice(0,4),d=y+'-'+b[3];if(d<today)d=++y+'-'+b[3];return`<article class="br" style="background:${C[b[0]]}"><svg viewBox="0 0 100 100" fill="#fff" aria-hidden="true">${ic[b[0]]}</svg><h3>${b[1]}</h3><p class="m">${b[4]}</p><p>${b[5]}</p><p class="c">Turns ${y-b[2]} on ${fm(d,{month:'long',day:'numeric',year:'numeric'})}, ${gap(d)} days away</p><a href="${b[6]}" ${ext}>Official site</a></article>`}).join('');
+
+const M='928-445-4860',PK=['Sites and memorials','Posts and clubs','Health care','Support and cemeteries'];
+const vc=(t,a)=>[2,t+' VA Clinic',a,'Call the Prescott VA main line to book or confirm hours.',M];
+// [category, name, address, note, phone, link]
+const L=[
+[0,'Fort Verde State Historic Park','125 E Hollamon St, Camp Verde','Restored 1870s Army quarters, and one of the best preserved posts in the Southwest.','','https://azstateparks.com/fort-verde'],
+[0,'Fort Whipple Museum','500 Hwy 89 N, Prescott','Army and medical history on the VA campus. Volunteer hours vary, so call first.',M],
+[0,'Prescott Valley Freedom Rock','Prescott Valley','Arizona\'s first Freedom Rock, painted with Ira Hayes, Lori Piestewa, Pat Tillman and the Navajo Code Talkers.','','https://www.kjzz.org/indigenous-affairs/2026-07-03/from-pat-tillman-to-lori-piestewa-arizonas-1st-freedom-rock-pays-tribute-to-military-heroes'],
+[0,'Rough Rider Monument','Courthouse Plaza, Prescott','The bronze rider honors Bucky O\'Neill and the volunteers of 1898.'],
+[0,'Navajo Veterans Memorial Park','Window Rock','A Code Talker statue and 16 steel bayonets beneath the great stone arch. Please visit with respect.'],
+[0,'Kingman Army Airfield','Kingman Airport, Kingman','World War II gunnery school. The museum here has closed, but the airfield\'s history is told along Route 66.'],
+[0,'Site Six','Lake Havasu City','Once a World War II auxiliary field, with a historical marker. Now a lakeside spot to fish and launch.'],
+[0,'Fort Apache Historic Park','Fort Apache, near Whiteriver','Army post and Apache history on White Mountain Apache land. Check visitor rules first.'],
+[0,'Verde Valley Military Service Park','Brian Mickelsen Pkwy, Cottonwood','A local gathering spot for Veterans Day ceremonies.'],
+[0,'Anthem Veterans Memorial','Anthem','Five pillars for five branches. On Veterans Day the sun lines up through them. Worth the drive south.'],
+[1,'American Legion Post 3','204 W Birch Ave, Flagstaff','Line dancing, football nights and a downtown welcome.'],
+[1,'VFW Post 6739','277 AZ-260, Camp Verde','Hosts the January 21 VA services event.','928-567-4642'],
+[1,'American Legion Post 93','276 S 3rd St, Camp Verde','Active in Verde Valley veteran events.','928-567-6154'],
+[1,'American Legion, Cottonwood','480 S Calvary Way, Cottonwood','Listed in the phone directory. Check hours before you go.'],
+[1,'VFW Post 1796','Black Canyon City','Hosts the January 20 VA services event.'],
+[1,'VFW Post 10386','3036 John L Ave, Kingman','Has hosted VA services with a mobile clinic.'],
+[1,'VFW Post 9401','266 London Bridge Rd, Lake Havasu City','Runs the city\'s Veterans Day parade.'],
+[1,'American Legion Post 81','181 Paseo Del Sol Ave, Lake Havasu City','Has hosted VA services with a mobile clinic.'],
+[1,'NAU Veteran Success Center','1050 S Knoles Dr, Flagstaff','Support for student veterans and their families.'],
+[1,'Fishers of Men for Veterans','Show Low','White Mountains outreach, weekly coffee and a yearly Stand Down.','','https://www.fishersofmenforveterans.com/events'],
+[2,'Prescott VA Medical Center','500 Hwy 89 N, Prescott','The Bob Stump medical center, main hospital for northern Arizona. Toll free: 800-949-1005.',M,'https://www.va.gov/northern-arizona-health-care/'],
+vc('Flagstaff','1300 W University Ave, Suite 200, Flagstaff'),vc('Cottonwood','501 S Willard St, Cottonwood'),vc('Kingman','2668 Hualapai Mountain Rd, Kingman'),vc('Lake Havasu City','145 Park Ave, Lake Havasu City'),vc('Page','801 N Navajo Dr, Suite B, Page'),vc('Tuba City','167 N Main St, Tuba City'),vc('Kayenta','US 160, half a mile south of milepost 394.4, Kayenta'),vc('Chinle','Hwy 191 and Hospital Dr, Chinle'),vc('Holbrook','33 W Vista Dr, Holbrook'),vc('Anthem','41810 N Venture Dr, Building B, Anthem'),
+[2,'Show Low and Payson VA clinics','Show Low and Payson','These have been run by the Phoenix VA, not Prescott. Use the VA locator for current details.','','https://www.va.gov/find-locations/'],
+[3,'Prescott Vet Center','3180 Stillwater Dr, Suite A, Prescott','Free, confidential counseling for veterans, service members and families.','928-778-3469','https://www.va.gov/prescott-vet-center/'],
+[3,'Lake Havasu Vet Center','Lake Havasu City','Counseling, with meeting spots in Bullhead City and Kingman.','928-505-0394','https://www.va.gov/lake-havasu-vet-center/'],
+[3,'U.S.VETS Veterans Connection Hub','Prescott Valley','Housing, jobs and suicide prevention, with sites in Prescott and Cottonwood too.','','https://usvets.org/locations/prescott/'],
+[3,'Arizona State Veteran Home','2100 N Gemini Rd, Flagstaff','State home for veterans who need long-term care.','','https://dvs.az.gov/'],
+[3,'Prescott National Cemetery','500 Hwy 89 N, Prescott','Open for cremated remains only.','928-717-7569'],
+[3,'Arizona Veterans\' Memorial Cemetery at Camp Navajo','14317 Veterans Dr, Bellemont','Visit sunrise to sunset. Stay out of the depot security gates and check the weather in winter.','928-214-3473','https://dvs.az.gov/arizona-veterans-memorial-cemetery-camp-navajo']];
+let pk=0;const tel=p=>`<a href="tel:${p.replace(/-/g,'')}">${p}</a>`;
+const pl=()=>{$('pc').innerHTML=PK.map((k,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==pk}">${k}</button>`).join('');
+$('pl').innerHTML=L.filter(p=>p[0]==pk).map(p=>`<article class="card"><h3>${p[1]}</h3><p>${p[2]}</p><p class="s">${p[3]}</p><div class="f">${p[4]?tel(p[4]):''}<a href="${maps(p[1]+', '+p[2]+', AZ')}" ${ext}>Map</a>${p[5]?`<a href="${p[5]}" ${ext}>Website</a>`:''}</div></article>`).join('')};
+$('pc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pk=+b.dataset.i;pl()}});
+
+$('nums').innerHTML=[['988, press 1','988','Veterans Crisis Line','Any veteran, any reason, any hour'],['866-429-8387','8664298387','Be Connected','Arizona\'s one-stop line for veterans and families'],['800-827-1000','8008271000','VA benefits','Disability, pension, GI Bill and home loans'],['602-535-1215','6025351215','State benefits counselor','Book an appointment with Arizona Veterans\' Services'],['877-424-3838','8774243838','Homeless veterans line','If you\'re without a home, or close to it'],['855-829-6636','8558296636','Women Veterans Call Center','Answers and referrals from women who get it'],['855-260-3274','8552603274','Caregiver Support Line','For those looking after a veteran']].map(a=>`<div><b><a href="tel:${a[1]}">${a[0]}</a></b><strong>${a[2]}</strong><p>${a[3]}</p></div>`).join('');
+
+const Q=[['Which branch celebrates its birthday on November 10?',['Army','Marine Corps','Navy','Coast Guard'],1,'Marines everywhere cut a cake for 1775.'],['What did Kingman Army Airfield teach during World War II?',['Submarine repair','Aerial gunnery','Parachute packing','Mule handling'],1,'About 35,000 airmen trained there.'],['Which language did the famous Marine code talkers from this region use?',['Hopi','Latin','Navajo','Spanish'],2,'The code was never broken.'],['Which is the newest branch?',['Air Force','Coast Guard','Space Force','Marine Corps'],2,'It was founded on December 20, 2019.'],['Where can you walk through 1870s Army officers\' quarters?',['Camp Verde','Page','Holbrook','Bullhead City'],0,'That\'s Fort Verde State Historic Park.'],['What does Semper Paratus mean?',['Always above','Always faithful','Always first','Always ready'],3,'It\'s the Coast Guard motto.']];
+let qi=0,sc=0;const qz=()=>{const q=Q[qi];$('qz').innerHTML=q?`<p>Question ${qi+1} of ${Q.length}</p><h3 style="margin-top:6px">${q[0]}</h3>`+q[1].map((o,i)=>`<button type="button" class="o" data-i="${i}">${o}</button>`).join(''):`<h3>You got ${sc} of ${Q.length}</h3><p class="w">${sc>4?'Outstanding. Dismissed for early chow.':sc>2?'Solid work. At ease.':'Good effort. Extra study hall for you.'}</p><button type="button" class="btn" data-n="r">Play again</button>`};
+$('qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n){if(b.dataset.n=='r')qi=sc=0;else qi++;return qz()}const q=Q[qi],i=+b.dataset.i,os=[...$('qz').querySelectorAll('.o')];os.forEach(o=>o.disabled=true);os[q[2]].classList.add('ok');if(i==q[2])sc++;else b.classList.add('no');$('qz').insertAdjacentHTML('beforeend',`<p class="w">${i==q[2]?'Correct.':'Not quite.'} ${q[3]}</p><button type="button" class="btn" data-n="1">${qi<Q.length-1?'Next question':'See my score'}</button>`)});
+
+const ids=['s-name','s-date','s-time','s-place','s-link','s-note'];
+$('sf').addEventListener('submit',async e=>{e.preventDefault();const v=ids.map(i=>$(i).value.trim()),tx=`Event: ${v[0]}\nDate: ${fm(v[1],{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\nTime: ${v[2]||'not given'}\nPlace: ${v[3]}\nContact: ${v[4]||'not given'}\nNotes: ${v[5]||'none'}`;
+if(ENDPOINT){const b=$('s-go');b.disabled=true;b.textContent='Sending…';$('so').textContent='';let ok=false;
+try{const x=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({website:$('s-hp').value,name:v[0],date:fm(v[1],{weekday:'long',month:'long',day:'numeric',year:'numeric'}),time:v[2],place:v[3],link:v[4],notes:v[5]})});ok=x.ok&&(await x.json()).success===true}catch{}
+b.disabled=false;b.textContent='Send my event';
+if(ok){$('sf').reset();$('so').innerHTML='<h3>Thank you. Your event was sent.</h3><p>A person checks each one before it goes on the calendar.</p>';return}}
+$('so').innerHTML=`<h3>One more step: email your event</h3><pre id="tx">${esc(tx)}</pre><p style="margin-bottom:12px">${CONTACT?`It hasn't been sent yet. Email it to <a href="mailto:${CONTACT}?subject=${encodeURIComponent('Event: '+v[0])}&body=${encodeURIComponent(tx)}">${CONTACT}</a>, or copy it below.`:'It hasn\'t been sent. Online submissions open as soon as the site owner adds a contact address, so keep a copy for now.'}</p><button type="button" class="btn y" id="cp">Copy listing</button>`;
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(tx);$('cp').textContent='Copied'}catch{$('cp').textContent='Select the text above to copy'}}});
+const all=[...ids,'f-town','f-type','f-when','f-q'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:all.map(i=>$(i).value),pk,qi,sc}));
+const go=s=>{if(s?.v){all.forEach((i,k)=>{$(i).value=s.v[k]??''});pk=s.pk||0;qi=s.qi||0;sc=s.sc||0;if(!$('f-when').value)$('f-when').value='400'}list();pl();qz()};
+go();hot?.ready?.(s=>s?.v&&go(s));
+}</script></body></html>
