@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAZ Veterans Local</title>
-<meta name="claude:search" content="Bright community website for veterans and military families in northern Arizona. Browse upcoming military and veteran events by town, see all six service branches, read Arizona veteran news, find VA clinics, state benefits, posts, forts and memorials, and play a trivia quiz. Colorful sky, mountains and jet trails; similar to a small-town community portal or events calendar.">
+<meta name="claude:search" content="Bright community website for veterans and military families in northern Arizona. Browse upcoming military and veteran events by town, see all six service branches, read Arizona veteran news, find VA clinics, state benefits, posts, forts, veteran cemeteries and memorials, and play a trivia quiz. Colorful sky, mountains and jet trails; similar to a small-town community portal or events calendar.">
 <meta name="description" content="Veteran and military events, places, activities and help across northern Arizona.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Outfit:wght@400;500;600;700&display=swap">
 <style>
@@ -102,7 +102,7 @@ nav{display:flex;overflow-x:auto;scrollbar-width:none;flex:1 1 300px}nav a{flex:
 <section class="band" id="branches"><div class="in"><h2>Six branches, one community</h2><p class="lead">Each branch has a story in northern Arizona, and a birthday worth a cake.</p><div class="grid" id="brs" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div><p style="margin-top:18px;font-weight:500">National Guard and Reserve members, this is your site too. The Guard's birthday is December 13, and the Arizona Army National Guard trains at Camp Navajo, just west of Flagstaff.</p></div></section>
 
 <style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.chips button{font:600 16px Outfit,sans-serif;min-height:44px;padding:6px 17px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}</style>
-<section class="band" id="places" style="background:var(--skybg)"><div class="in"><h2>Places to know</h2><p class="lead">Forts and memorials to visit, posts where you'll find company, and offices that can help. VA clinics are in the section above.</p><div class="chips" id="pc" role="group" aria-label="Filter places"></div><div class="grid" id="pl"></div></div></section>
+<section class="band" id="places" style="background:var(--skybg)"><div class="in"><h2>Places to know</h2><p class="lead">Memorials, veteran cemeteries, forts and museums to visit, posts where you'll find company, and offices that can help. On tribal lands, follow posted rules, stay on public paths and ask before taking photos.</p><div class="chips" id="pc" role="group" aria-label="Filter places"></div><label style="max-width:280px;margin-bottom:20px">Area<select id="p-area"></select></label><div class="grid" id="pl"></div></div></section>
 
 <style>.act{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.act div{padding:16px 0;border-top:4px solid var(--c)}.act p{color:var(--soft);margin-top:5px}</style>
 <section class="band" id="activities"><div class="in"><h2>Get out and do something</h2><p class="lead">Easy ways to have fun, meet other veterans or bring the kids.</p><div class="act">
@@ -256,6 +256,7 @@ $('annual').innerHTML=[
 ['March','VA services at VFW Post 10386','Kingman','Held March 27, 2026, with a mobile medical clinic.','https://discover.va.gov/events/veterans-services-event-kingman-vfw-post-10386/'],
 ['May','Kingman Veteran Resource Fair','Kingman','Held May 8, 2026, 10 am to 2 pm, at the Kathryn Heidenreich Adult Center.','https://discover.va.gov/events/kingman-veteran-resource-fair/'],
 ['May','High Country Stand Down','Flagstaff','Held May 15, 2026, starting at 9 am.','https://discover.va.gov/events/veterans-resource-fair/'],
+['Memorial Day','Ceremonies across the region','Prescott, Sedona, Payson','In 2026: 9 am at Citizens Cemetery, 11 am at Prescott National Cemetery and 8 am at Posse Grounds in Sedona. Payson gathers at Green Valley Park.','https://arizonadailyindependent.com/2026/05/22/the-fallen-to-be-honored-at-memorial-day-services-and-events-across-arizona/'],
 ['July','VA virtual town hall','Online','Held July 15, 2026, at 5 pm. Ask Prescott VA leaders your questions from home.','https://discover.va.gov/events/veterans-virtual-town-hall/'],
 ['Date varies','VA Community Mental Health Summit','Prescott Valley','A free yearly summit on PTSD, moral injury and family. Past home: Elks Lodge 330.',VA+'67284/'],
 ['October','High Desert Rough Riders trail ride','Prescott','A 10-mile horseback ride and all-horse parade that has raised money for homeless veterans.','https://www.signalsaz.com/articles/prescott-fall-events/'],
@@ -265,44 +266,79 @@ $('annual').innerHTML=[
 ['November 11','Prescott Veterans Day Parade','Prescott','Downtown, past the Yavapai County Courthouse.','https://www.helloprescott.com/events'],
 ['November 11','Veterans Day Parade and ceremony','Lake Havasu City','In 2026: 9 am on McCulloch Blvd, then a ceremony at Wheeler Park.','https://www.golakehavasu.com/events/veterans-day-parade1/'],
 ['November','Paul Walsh Veterans Day Parade','Bullhead City','An annual city gathering on the Colorado River.','https://www.bullheadcity.com/'],
+['December 7','Pearl Harbor remembrance','Prescott Valley','Held at the Freedom Rock at 10:30 am in 2026, with stories of the USS Arizona.','https://prescottplaces.com/events/pearl-harbor-day-remembrance-at-the-pv-freedom-rock'],
+['December','Wreaths Across America','Prescott','Held December 19, 2026, at 11 am at Prescott National Cemetery, with shuttles from Yavapai College.','https://www.va.gov/northern-arizona-health-care/events/93407/'],
 ['December','Native American veterans outreach','Flagstaff','Held December 15, 2026, 10 am to 1 pm, at the State Veteran Home.',VA]
 ].map(a=>`<article class="card"><strong style="color:light-dark(#b81827,#ffb3a0)">${a[0]}</strong><h3>${a[1]}</h3><p>${a[2]}</p><p class="s">${a[3]}</p><div class="f"><a href="${a[4]}" ${ext}>Past details</a></div></article>`).join('');
 
 const ic={army:'<path d="M50 5l13 30 33 3-25 21 8 32-29-17-29 17 8-32L4 38l33-3z"/>',navy:'<path d="M50 6a11 11 0 0 0-5 21v7H30v9h15v38c-14-2-23-11-25-23l8 4-12-19L6 62l8-2c4 21 19 33 36 35 17-2 32-14 36-35l8 2-10-19-12 19 8-4c-2 12-11 21-25 23V43h15v-9H55v-7A11 11 0 0 0 50 6z"/>',air:'<path d="M50 30l10 14 36-22-8 22-30 20-8 26-8-26-30-20-8-22 36 22z"/>',mar:'<circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="8"/><path d="M12 50h76M50 12c-24 22-24 54 0 76 24-22 24-54 0-76" fill="none" stroke="#fff" stroke-width="7"/>',cg:'<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-width="17" stroke-dasharray="36 16"/>',sf:'<path d="M50 5 86 92 50 72 14 92z"/><ellipse cx="50" cy="52" rx="46" ry="13" fill="none" stroke="#fff" stroke-width="5" transform="rotate(-20 50 52)"/>'};
 $('brs').innerHTML=[['army','Army',1775,'06-14','This We\'ll Defend','Army posts shaped this region. Walk officers\' row at Fort Verde in Camp Verde, or see the Fort Whipple story on the Prescott VA grounds.','https://www.army.mil/'],['navy','Navy',1775,'10-13','Forged by the Sea','The Navy runs an observatory in the pines west of Flagstaff. Sailors tracked the stars at sea, and the Navy still does it from here.','https://www.navy.mil/'],['air','Air Force',1947,'09-18','Aim High','In World War II about 35,000 airmen trained at Kingman Army Airfield, a giant aerial gunnery school beside Route 66.','https://www.af.mil/'],['mar','Marine Corps',1775,'11-10','Semper Fidelis','Navajo Marines turned their language into a code that was never broken. Honor them at the Navajo Veterans Memorial Park in Window Rock.','https://www.marines.mil/'],['cg','Coast Guard',1790,'08-04','Semper Paratus','Desert, yes, but we have big water. Auxiliary volunteers teach safe boating around the country, including inland lakes and rivers.','https://www.uscg.mil/'],['sf','Space Force',2019,'12-20','Semper Supra','The newest branch fits right in. Apollo astronauts, many of them military pilots, trained in the cinder fields near Flagstaff and at Meteor Crater.','https://www.spaceforce.mil/']].map(b=>{let y=+today.slice(0,4),d=y+'-'+b[3];if(d<today)d=++y+'-'+b[3];return`<article class="br" style="background:${C[b[0]]}"><svg viewBox="0 0 100 100" fill="#fff" aria-hidden="true">${ic[b[0]]}</svg><h3>${b[1]}</h3><p class="m">${b[4]}</p><p>${b[5]}</p><p class="c">Turns ${y-b[2]} on ${fm(d,{month:'long',day:'numeric',year:'numeric'})}, ${gap(d)} days away</p><a href="${b[6]}" ${ext}>Official site</a></article>`}).join('');
 
-const M='928-445-4860',PK=['Sites and memorials','Posts and clubs','Support and cemeteries'];
+const M='928-445-4860',PK=['Memorials and monuments','Cemeteries','Forts, museums and history','Posts and clubs','Support'];
 // [category, name, address, note, phone, link]
 const L=[
-[0,'Fort Verde State Historic Park','125 E Hollamon St, Camp Verde','Restored 1870s Army quarters, and one of the best preserved posts in the Southwest.','','https://azstateparks.com/fort-verde'],
-[0,'Fort Whipple Museum','500 Hwy 89 N, Prescott','Army and medical history on the VA campus. Volunteer hours vary, so call first.',M],
-[0,'Prescott Valley Freedom Rock','Prescott Valley','Arizona\'s first Freedom Rock, painted with Ira Hayes, Lori Piestewa, Pat Tillman and the Navajo Code Talkers.','','https://www.kjzz.org/indigenous-affairs/2026-07-03/from-pat-tillman-to-lori-piestewa-arizonas-1st-freedom-rock-pays-tribute-to-military-heroes'],
-[0,'Rough Rider Monument','Courthouse Plaza, Prescott','The bronze rider honors Bucky O\'Neill and the volunteers of 1898.'],
+[0,'Rough Rider Monument','Courthouse Plaza, Prescott','Bronze rider from 1907 honoring Bucky O\'Neill and the volunteers of 1898.'],
+[0,'All Veterans Memorial','Courthouse Plaza, west side, Prescott','Life-size bronze by Vietnam veteran Neil Logan. Lists Yavapai County\'s fallen and missing since World War I.','','https://rotary5495.org/stories/all-vets-memorial-re-dedicated-at-prescott-courthouse'],
+[0,'Yavapai County World War II Memorial','Courthouse Plaza, Prescott','Honors the county\'s World War II veterans. Steps from the other plaza memorials.'],
+[0,'Veterans of 1898 to 1902 Memorial Bench','Sharlot Hall Museum, 415 W Gurley St, Prescott','Stone bench dedicated in 1944 to Spanish-American War veterans.','','https://www.hmdb.org/m.asp?m=279155'],
+[0,'Prescott Valley Freedom Rock','Civic Center, 7501 E Skoog Blvd, Prescott Valley','Arizona\'s first Freedom Rock, painted with Ira Hayes, Lori Piestewa, Pat Tillman and the Navajo Code Talkers.','','https://www.kjzz.org/indigenous-affairs/2026-07-03/from-pat-tillman-to-lori-piestewa-arizonas-1st-freedom-rock-pays-tribute-to-military-heroes'],
+[0,'Prescott Valley Veterans Memorial','Civic Center Park, 7501 E Skoog Blvd, Prescott Valley','Memorial wall with flags and service symbols, near the Freedom Rock.','','https://www.prescottvalley-az.gov/parks_business_detail_T86_R542.php'],
+[0,'Chino Valley Veterans Memorial','Memory Park, 1020 W Palomino Rd, Chino Valley','Quiet memorial in a shady park with picnic tables and a playground.','','https://www.chinovalleyaz.gov/Facilities/Facility/Details/Memory-Park-1'],
+[0,'Chino Valley 9/11 Memorial','Chino Valley','First responders in steel lift part of a World Trade Center beam. A local welder made it, and volunteers restored it.','','https://prescottlivingmag.com/cv-volunteers-polish-9-11-memorial-for-anniversary/'],
+[0,'Granite Mountain Hotshots Memorial State Park','Highway 89, Yarnell','Steep, moving trail for the 19 firefighters lost in 2013, some of them military veterans. Bring water and start early.','','https://azstateparks.com/hotshots'],
+[0,'Verde Valley Military Service Park','Garrison Park, 100 S Brian Mickelsen Pkwy, Cottonwood','Service flags and monuments for Verde Valley veterans of every era.','','https://cottonwoodaz.gov/851/Welcome-To-The-Verde-Valley-Military-Ser'],
+[0,'Medal of Honor marker','Fort Verde area, Camp Verde','Names soldiers and scouts awarded the medal in the Apache campaign of 1872 and 1873.','','https://www.hmdb.org/m.asp?m=28593'],
+[0,'Flame of Freedom','204 W Birch Ave, Flagstaff','Dedicated to Coconino County service members who gave their lives. Beside American Legion Post 3.','','https://www.hmdb.org/m.asp?m=263080'],
+[0,'Arizona Veterans Memorial','Riverfront, off Riverview Dr, Bullhead City','Giant flagpoles and a curved wall over the Colorado River honor more than 3,000 Arizonans killed in war.','','https://townsquarepublications.com/recreation-in-bullhead-city-az/','35.09313,-114.63175'],
+[0,'Kingman Veterans Memorial','Locomotive Park, 310 W Beale St, Kingman','Honors Kingman veterans, with Korea and Vietnam tributes, beside a historic steam engine.','','https://www.hmdb.org/m.asp?m=29359'],
+[0,'Wheeler Park and Freedom Fountain','McCulloch Blvd, Lake Havasu City','Named for James A. Wheeler. The city\'s Veterans Day ceremony is held here.'],
+[0,'Payson Veterans Memorial','Green Valley Park, 1000 W Country Club Dr, Payson','Lakeside memorial with an easy paved trail. Memorial Day services are held here.'],
+[0,'Pinetop-Lakeside Veterans Memorial Park','325 W White Mountain Blvd, Lakeside','White Mountains memorial that hosts a wreath ceremony in December.','','https://www.wreathsacrossamerica.org/pages/14730/overview/?Sid=14730%7C0%7C0%7C1'],
+[0,'Show Low eagle statue','Highways 60 and 260, Show Low','Granite eagle where a Field of Honor flag display has gone up for Veterans Day.','','https://www.fishersofmenforveterans.com/events'],
+[0,'9/11 Remembrance Garden','E 3rd St and Transcon Ln, Winslow','Two beams from the World Trade Center and a flag flown at the Pentagon, right on Route 66.','','https://www.atlasobscura.com/places/9-11-remembrance-garden'],
 [0,'Navajo Veterans Memorial Park','Window Rock','A Code Talker statue and 16 steel bayonets beneath the great stone arch. Please visit with respect.'],
-[0,'Kingman Army Airfield','Kingman Airport, Kingman','World War II gunnery school. The museum here has closed, but the airfield\'s history is told along Route 66.'],
-[0,'Site Six','Lake Havasu City','Once a World War II auxiliary field, with a historical marker. Now a lakeside spot to fish and launch.'],
-[0,'Fort Apache Historic Park','Fort Apache, near Whiteriver','Army post and Apache history on White Mountain Apache land. Check visitor rules first.'],
-[0,'Verde Valley Military Service Park','Brian Mickelsen Pkwy, Cottonwood','A local gathering spot for Veterans Day ceremonies.'],
 [0,'Anthem Veterans Memorial','Anthem','Five pillars for five branches. On Veterans Day the sun lines up through them. Worth the drive south.'],
-[1,'American Legion Post 6','202 S Pleasant St, Prescott','Public breakfast, bingo and a busy honor guard.','928-778-6628'],
-[1,'VFW Post 541','202 N Arizona Ave, Prescott','The oldest active VFW post in Arizona, founded in 1921.','928-776-1125'],
-[1,'VFW Post 10227','2375 N 5th St, Prescott Valley','Public meals, and emergency help for veterans in need.','928-759-0095','https://vfwpost10227.godaddysites.com/'],
-[1,'American Legion Post 3','204 W Birch Ave, Flagstaff','Line dancing, football nights and a downtown welcome.'],
-[1,'VFW Post 6739','277 AZ-260, Camp Verde','Hosts the January 21 VA services event.','928-567-4642'],
-[1,'American Legion Post 93','276 S 3rd St, Camp Verde','Active in Verde Valley veteran events.','928-567-6154'],
-[1,'American Legion, Cottonwood','480 S Calvary Way, Cottonwood','Listed in the phone directory. Check hours before you go.'],
-[1,'VFW Post 1796','Black Canyon City','Hosts the January 20 VA services event.'],
-[1,'VFW Post 10386','3036 John L Ave, Kingman','Has hosted VA services with a mobile clinic.'],
-[1,'VFW Post 9401','266 London Bridge Rd, Lake Havasu City','Runs the city\'s Veterans Day parade.'],
-[1,'American Legion Post 81','181 Paseo Del Sol Ave, Lake Havasu City','Has hosted VA services with a mobile clinic.'],
-[1,'NAU Veteran Success Center','1050 S Knoles Dr, Flagstaff','Support for student veterans and their families.'],
-[1,'Fishers of Men for Veterans','Show Low','White Mountains outreach, weekly coffee and a yearly Stand Down.','','https://www.fishersofmenforveterans.com/events'],
-[2,'Prescott Vet Center','3180 Stillwater Dr, Suite A, Prescott','Free, confidential counseling for veterans, service members and families.','928-778-3469','https://www.va.gov/prescott-vet-center/'],
-[2,'Lake Havasu Vet Center','Lake Havasu City','Counseling, with meeting spots in Bullhead City and Kingman.','928-505-0394','https://www.va.gov/lake-havasu-vet-center/'],
-[2,'U.S.VETS Veterans Connection Hub','Prescott Valley','Housing, jobs and suicide prevention, with sites in Prescott and Cottonwood too.','','https://usvets.org/locations/prescott/'],
-[2,'Arizona State Veteran Home','2100 N Gemini Rd, Flagstaff','State home for veterans who need long-term care.','','https://dvs.az.gov/'],
-[2,'Prescott National Cemetery','500 Hwy 89 N, Prescott','Open for cremated remains only.','928-717-7569'],
-[2,'Arizona Veterans\' Memorial Cemetery at Camp Navajo','14317 Veterans Dr, Bellemont','Visit sunrise to sunset. Stay out of the depot security gates and check the weather in winter.','928-214-3473','https://dvs.az.gov/arizona-veterans-memorial-cemetery-camp-navajo']];
+[1,'Prescott National Cemetery','500 Hwy 89 N, Prescott','Historic national cemetery on old Fort Whipple ground. Open for cremated remains only.','928-717-7569','https://www.cem.va.gov/find-cemetery/state.asp?STATE=AZ'],
+[1,'Arizona Veterans\' Memorial Cemetery at Camp Navajo','14317 Veterans Dr, Bellemont','State cemetery in the pines, open for burials. Visit sunrise to sunset. Stay out of the depot security gates and check winter weather.','928-214-3473','https://dvs.az.gov/arizona-veterans-memorial-cemetery-camp-navajo'],
+[1,'Navajo Veterans Cemetery','Navajo Route 12, Fort Defiance','Many Code Talkers rest here. It\'s sacred ground, so be quiet, leave everything in place and ask before taking photos.','','https://www.nhonews.com/news/2023/oct/10/walk-bridge-holds-cleanup-navajo-veterans-cemetery/','35.72266,-109.05534'],
+[1,'Citizens Cemetery','815 E Sheldon St, Prescott','Historic pioneer cemetery where the county held its 2026 Memorial Day observance.'],
+[1,'Chino Valley Cemetery','Road 2 South, west of Hwy 89, Chino Valley','Scouts and the American Legion have placed flags here for Memorial Day.'],
+[1,'Mountain Meadows Cemetery','Round Valley, near Payson','Site of a yearly tribute before Memorial Day.'],
+[1,'Lake Havasu Memorial Gardens','1698 Deer Run Dr, Lake Havasu City','Volunteers lay evergreen wreaths on veterans\' graves each December.'],
+[1,'Desert Lawn Memorial Park','9250 S Ranchero Ln, Mohave Valley','Has hosted Memorial Day services for the Bullhead City area.'],
+[1,'National Memorial Cemetery of Arizona','23029 N Cave Creek Rd, Phoenix','The closest national cemetery open for all burials. Day trip.','480-513-3600','https://www.cem.va.gov/find-cemetery/state.asp?STATE=AZ'],
+[2,'Fort Verde State Historic Park','125 E Hollamon St, Camp Verde','Restored 1870s Army quarters, and one of the best preserved posts in the Southwest.','','https://azstateparks.com/fort-verde'],
+[2,'Fort Whipple Museum','500 Hwy 89 N, Prescott','Army and medical history on the VA campus. Volunteer hours vary, so call first.',M],
+[2,'Fort Tuthill Military History Museum','2446 Fort Tuthill Loop, Flagstaff','The 158th Infantry "Bushmasters" and the Arizona Guard, with military vehicles outside. Closes in winter and hours change, so call first.','928-226-0965'],
+[2,'Former National Guard Armory','Grace Sparkes Activity Center, Prescott','Stone armory that\'s now a community center, with a historical marker.'],
+[2,'Camp Navajo','Bellemont, west of Flagstaff','Built in 1942 as the Navajo Ordnance Depot to store ammunition for the Pacific war. Still an active Guard post, so no public entry.','','https://www.theroute-66.com/bellemont.html'],
+[2,'Naval Observatory Flagstaff Station','West of Flagstaff','The Navy\'s dark-sky telescopes. Not open for drop-in visits, but watch for special open houses.'],
+[2,'Navajo Code Talkers museum','10 N Main St, Tuba City','Radios, gear and stories behind the trading post, next to the Explore Navajo museum. Call ahead for hours.','','https://www.fodors.com/world/north-america/usa/arizona/northeast-arizona/things-to-do/sights?pois=753599'],
+[2,'Code Talkers display','Burger King, Kayenta','A surprising little collection of Code Talker memorabilia on the way to Monument Valley.'],
+[2,'Fort Apache Historic Park','Fort Apache, near Whiteriver','Army post and Apache history on White Mountain Apache land. Check visitor rules first.'],
+[2,'Battle of Big Dry Wash monument','Rim Road near General Springs, north of Payson','Site of the last major Army and Apache battle in Arizona, July 17, 1882. The monument names the soldiers and scouts. Rough road, closed by snow.','','https://www.rimcountrymuseum.org/big-dry-wash-the-final-battle'],
+[2,'Camp Beale Springs','Northwest of Kingman','Army post of the 1870s on the wagon road where Lt. Edward Beale tested camels. It was also an agency for the Hualapai people.','','https://en.wikipedia.org/wiki/Camp_Beale_Springs'],
+[2,'Fort Mohave','Colorado River, south of Bullhead City','Founded in 1859 to guard the river crossing. The site is tied to the Fort Mojave Indian Reservation, so respect posted limits.','','https://en.wikipedia.org/wiki/Fort_Mohave'],
+[2,'Kingman Army Airfield','Kingman Airport, Kingman','World War II gunnery school. The museum here has closed, but the airfield\'s history is told along Route 66.'],
+[2,'Site Six','Lake Havasu City','Once a World War II auxiliary field, with a historical marker. Now a lakeside spot to fish and launch.'],
+[2,'Hi Jolly Monument','Hi Jolly Cemetery, Quartzsite','Pyramid topped by a camel, for the camel driver who served the Army in the 1850s. Day trip.'],
+[3,'American Legion Post 6','202 S Pleasant St, Prescott','Public breakfast, bingo and a busy honor guard.','928-778-6628'],
+[3,'VFW Post 541','202 N Arizona Ave, Prescott','The oldest active VFW post in Arizona, founded in 1921.','928-776-1125'],
+[3,'VFW Post 10227','2375 N 5th St, Prescott Valley','Public meals, and emergency help for veterans in need.','928-759-0095','https://vfwpost10227.godaddysites.com/'],
+[3,'American Legion Post 3','204 W Birch Ave, Flagstaff','Line dancing, football nights and a downtown welcome.'],
+[3,'VFW Post 6739','277 AZ-260, Camp Verde','Hosts the January 21 VA services event.','928-567-4642'],
+[3,'American Legion Post 93','276 S 3rd St, Camp Verde','Active in Verde Valley veteran events.','928-567-6154'],
+[3,'American Legion, Cottonwood','480 S Calvary Way, Cottonwood','Listed in the phone directory. Check hours before you go.'],
+[3,'VFW Post 1796','Black Canyon City','Hosts the January 20 VA services event.'],
+[3,'VFW Post 10386','3036 John L Ave, Kingman','Has hosted VA services with a mobile clinic.'],
+[3,'VFW Post 9401','266 London Bridge Rd, Lake Havasu City','Runs the city\'s Veterans Day parade.'],
+[3,'American Legion Post 81','181 Paseo Del Sol Ave, Lake Havasu City','Has hosted VA services with a mobile clinic.'],
+[3,'NAU Veteran Success Center','1050 S Knoles Dr, Flagstaff','Support for student veterans and their families.'],
+[3,'Fishers of Men for Veterans','Show Low','White Mountains outreach, weekly coffee and a yearly Stand Down.','','https://www.fishersofmenforveterans.com/events'],
+[4,'Prescott Vet Center','3180 Stillwater Dr, Suite A, Prescott','Free, confidential counseling for veterans, service members and families.','928-778-3469','https://www.va.gov/prescott-vet-center/'],
+[4,'Lake Havasu Vet Center','Lake Havasu City','Counseling, with meeting spots in Bullhead City and Kingman.','928-505-0394','https://www.va.gov/lake-havasu-vet-center/'],
+[4,'U.S.VETS Veterans Connection Hub','Prescott Valley','Housing, jobs and suicide prevention, with sites in Prescott and Cottonwood too.','','https://usvets.org/locations/prescott/'],
+[4,'Arizona State Veteran Home','2100 N Gemini Rd, Flagstaff','State home for veterans who need long-term care.','','https://dvs.az.gov/']];
 const PH='602-277-5551';
 $('nw').innerHTML=[
 ['December 2026','VA disability pay goes up 3.6%','The raise took effect December 1, and the first larger payment is due December 31. Your rating doesn\'t change.','https://www.va.gov/disability/compensation-rates/veteran-rates/','VA.gov rate tables'],
@@ -355,9 +391,12 @@ const BCAT=['All','Food and drink','Shops and makers','Home and auto','Professio
 const bz=()=>{$('bc').innerHTML=BCAT.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==bk}">${c}</button>`).join('');
 $('bz').innerHTML=BZ.filter(b=>!bk||b[0]==BCAT[bk]).map(b=>`<article class="card"><h3>${b[1]}</h3><p>${b[2]}</p><p class="s">${b[3]}</p><div class="f"><a href="${b[5]}" target="_blank" rel="noopener">${b[4]}</a><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(b[1]+', '+b[2].replace(/ area| and .*/,'')+', AZ')}" target="_blank" rel="noopener">Map</a></div></article>`).join('')};
 $('bc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bk=+b.dataset.i;bz()}});bz();
+const AR={'Prescott area':['Prescott','Prescott Valley','Chino Valley','Yarnell'],'Verde Valley':['Cottonwood','Camp Verde','Sedona'],'Flagstaff area':['Flagstaff','Bellemont'],'Mohave County':['Kingman','Bullhead City','Lake Havasu City','Mohave Valley'],'White Mountains and Rim':['Payson','Lakeside','Show Low','Whiteriver','Winslow'],'Navajo Nation':['Window Rock','Fort Defiance','Tuba City','Kayenta'],'Day trips south':['Anthem','Phoenix','Quartzsite','Black Canyon City']};
+const area=p=>Object.keys(AR).find(a=>AR[a].includes(p[2].split(', ').pop().replace(/^.*(near|of) /,'')))||'';
+$('p-area').innerHTML='<option value="">All areas</option>'+Object.keys(AR).map(a=>`<option>${a}</option>`).join('');$('p-area').addEventListener('change',()=>pl());
 let pk=0;const tel=p=>`<a href="tel:${p.replace(/-/g,'')}">${p}</a>`;
-const pl=()=>{$('pc').innerHTML=PK.map((k,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==pk}">${k}</button>`).join('');
-$('pl').innerHTML=L.filter(p=>p[0]==pk).map(p=>`<article class="card"><h3>${p[1]}</h3><p>${p[2]}</p><p class="s">${p[3]}</p><div class="f">${p[4]?tel(p[4]):''}<a href="${maps(p[1]+', '+p[2]+', AZ')}" ${ext}>Map</a>${p[5]?`<a href="${p[5]}" ${ext}>Website</a>`:''}</div></article>`).join('')};
+const pl=()=>{$('pc').innerHTML=PK.map((k,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==pk}">${k} (${L.filter(p=>p[0]==i).length})</button>`).join('');
+const av=$('p-area').value;$('pl').innerHTML=L.filter(p=>p[0]==pk&&(!av||area(p)==av)).map(p=>`<article class="card"><h3>${p[1]}</h3><p>${p[2]}</p><p class="s">${p[3]}</p><div class="f">${p[4]?tel(p[4]):''}<a href="${maps(p[6]||p[1]+', '+p[2]+', AZ')}" ${ext}>Map</a>${p[5]?`<a href="${p[5]}" ${ext}>More info</a>`:''}</div></article>`).join('')||'<p>Nothing in this group for that area yet. Try another group or area.</p>'};
 $('pc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pk=+b.dataset.i;pl()}});
 
 $('nums').innerHTML=[['988, press 1','988','Veterans Crisis Line','Any veteran, any reason, any hour'],['866-429-8387','8664298387','Be Connected','Arizona\'s one-stop line for veterans and families'],['800-827-1000','8008271000','VA benefits','Disability, pension, GI Bill and home loans'],['602-535-1215','6025351215','State benefits counselor','Book an appointment with Arizona Veterans\' Services'],['877-424-3838','8774243838','Homeless veterans line','If you\'re without a home, or close to it'],['855-829-6636','8558296636','Women Veterans Call Center','Answers and referrals from women who get it'],['855-260-3274','8552603274','Caregiver Support Line','For those looking after a veteran']].map(a=>`<div><b><a href="tel:${a[1]}">${a[0]}</a></b><strong>${a[2]}</strong><p>${a[3]}</p></div>`).join('');
