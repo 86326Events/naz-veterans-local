@@ -22,20 +22,23 @@ S.headers["User-Agent"] = "NAZVeteransLocal/1.0 (+https://86326events.github.io/
 # name, kind, address, must the headline mention veterans?
 NEWS = [
     ("Northern Arizona VA", "html", VA + "news-releases/", r"/northern-arizona-health-care/news-releases/[a-z0-9-]{8,}/?$", False),
-    ("Arizona Dept. of Veterans' Services", "html", "https://dvs.az.gov/about/news", r"dvs\.az\.gov/(about/)?news/[a-z0-9-]{8,}", False),
+    ("Northern Arizona VA", "html", VA + "stories/", r"/northern-arizona-health-care/stories/[a-z0-9-]{8,}/?$", False),
     ("VA News", "rss", "https://news.va.gov/feed/", None, False),
+    ("Signals AZ", "rss", "https://www.signalsaz.com/tag/veterans/feed/", None, True),
     ("Signals AZ", "rss", "https://www.signalsaz.com/feed/", None, True),
-    ("Prescott eNews", "rss", "https://prescottenews.com/feed/", None, True),
     ("KNAU", "rss", "https://www.knau.org/knau-and-arizona-news.rss", None, True),
-    ("Havasu News", "rss", "https://www.havasunews.com/search/?f=rss&t=article&q=veterans&l=25&s=start_time&sd=desc", None, True),
-    ("White Mountain Independent", "rss", "https://www.wmicentral.com/search/?f=rss&t=article&q=veterans&l=25&s=start_time&sd=desc", None, True),
-    ("Payson Roundup", "rss", "https://www.paysonroundup.com/search/?f=rss&t=article&q=veterans&l=25&s=start_time&sd=desc", None, True),
-    ("Daily Courier", "rss", "https://www.dcourier.com/search/?f=rss&t=article&q=veterans&l=25&s=start_time&sd=desc", None, True),
+    ("KNAU", "rss", "https://www.knau.org/tags/veterans.rss", None, True),
+    ("KJZZ", "rss", "https://www.kjzz.org/tags/veterans.rss", None, True),
+    ("Cronkite News", "rss", "https://cronkitenews.azpbs.org/feed/", None, True),
+    ("The Bee", "rss", "https://www.thebee.news/feed/", None, True),
+    ("Sedona Red Rock News", "rss", "https://www.redrocknews.com/feed/", None, True),
+    ("Navajo-Hopi Observer", "rss", "https://www.nhonews.com/rss/headlines/news/", None, True),
+    ("Be Connected", "rss", "https://connectveterans.org/feed/", None, False),
 ]
 TOPIC = re.compile(r"\bveterans?\b|\bvets\b|\bVFW\b|american legion|honor flight|national guard|gold star|purple heart|code talker|camp navajo|wreaths across|memorial day|\bmilitary\b|\bVA\b|service members?", re.I)
 # "veteran coach" and the like, crime reports, and campaign stories are left out
-SKIP = re.compile(r"veteran (coach|teacher|actor|officer|deputy|journalist|quarterback|player|lawmaker|politician|educator|firefighter|leadership|team)|arrest|murder|homicide|shooting|charged|indict|assault|sentenced|obituar|candidate|campaign|election|endorse|primary race", re.I)
-NORTH = ["Prescott Valley", "Prescott", "Chino Valley", "Dewey-Humboldt", "Black Canyon City", "Camp Verde", "Cottonwood", "Clarkdale", "Sedona", "Flagstaff", "Bellemont", "Williams", "Page", "Tuba City", "Kayenta", "Chinle", "Window Rock", "Fort Defiance", "Winslow", "Holbrook", "Snowflake", "Show Low", "Pinetop", "Lakeside", "Springerville", "Payson", "Kingman", "Bullhead City", "Lake Havasu City", "Mohave Valley", "Fort Mohave", "Parker", "Polacca", "Whiteriver"]
+SKIP = re.compile(r"veteran (coach|teacher|actor|officer|deputy|journalist|quarterback|player|lawmaker|politician|educator|firefighter|leadership|team)|arrest|murder|homicide|shooting|charged|indict|assault|sentenced|obituar|candidate|campaign|election|endorse|primary race|career|residency|job fair|hiring event", re.I)
+NORTH = ["Prescott Valley", "Prescott", "Chino Valley", "Dewey-Humboldt", "Black Canyon City", "Camp Verde", "Cottonwood", "Clarkdale", "Sedona", "Flagstaff", "Bellemont", "Williams", "Page", "Tuba City", "Kayenta", "Chinle", "Window Rock", "Fort Defiance", "Winslow", "Holbrook", "Snowflake", "Show Low", "Quartzsite", "Pinetop", "Lakeside", "Springerville", "Payson", "Kingman", "Bullhead City", "Lake Havasu City", "Mohave Valley", "Fort Mohave", "Parker", "Polacca", "Whiteriver"]
 MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
 status = {}
 
@@ -90,8 +93,10 @@ def from_rss(raw):
 
 def from_html(base, page, pattern):
     seen = set()
-    for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
-        url, title = urljoin(base, html.unescape(m[1])).split("#")[0], clean(m[2])
+    for m in re.finditer(r'<(a|va-link)\b([^>]*?href="([^"]+)"[^>]*)>(.*?)</\1>', page, re.S | re.I):
+        url = urljoin(base, html.unescape(m[3])).split("#")[0].split("?")[0]
+        label = re.search(r'\b(?:text|aria-label)="([^"]+)"', m[2])
+        title = clean(m[4]) or clean(label[1] if label else "")
         if url in seen or len(title) < 18 or not re.search(pattern, url):
             continue
         seen.add(url)
@@ -107,6 +112,9 @@ def news():
     for name, kind, url, pattern, strict in NEWS:
         try:
             r = get(url)
+            if name == "Northern Arizona VA":
+                k = r.text.find("news-releases/", r.text.find("<main"))
+                print("DEBUG", url, len(r.text), [r.text[m.start()-300:m.start()+300] for m in list(re.finditer(pattern[:-3], r.text))[:3]])
             rows = list(from_rss(r.content) if kind == "rss" else from_html(url, r.text, pattern))
             got = []
             for title, link, d in rows:
@@ -119,12 +127,12 @@ def news():
                     date = TODAY.isoformat()
                 got.append({"title": title, "url": link, "source": name, "date": date})
             got.sort(key=lambda x: x["date"], reverse=True)
-            status["News: " + name] = f"ok, {len(rows)} read, {len(got)} matched"
+            status[f"News: {name} ({url.split(chr(47),3)[-1][:40]})"] = f"ok, {len(rows)} read, {len(got)} matched"
             # keep earlier matches that have rolled off a short feed
             have = {g["url"] for g in got}
             got += [x for x in old if x["source"] == name and x["url"] not in have]
         except Exception as e:
-            status["News: " + name] = "failed: " + str(e)[:140]
+            status[f"News: {name} ({url.split(chr(47),3)[-1][:40]})"] = "failed: " + str(e)[:140]
             got = [x for x in old if x["source"] == name]
         cut = (TODAY - dt.timedelta(days=KEEP_DAYS)).isoformat()
         got = sorted((g for g in got if g["date"] >= cut), key=lambda x: x["date"], reverse=True)
@@ -225,7 +233,7 @@ def events():
         out += [x for x in old if x["source"] == "Be Connected"]
     uniq = {}
     for e in sorted(out, key=lambda x: (x["date"], x["start"])):
-        uniq.setdefault((e["date"], e["town"], e["title"].lower()[:40]), e)
+        uniq.setdefault((e["date"], e["town"], e["start"]), e)
     return list(uniq.values())[:60]
 
 
