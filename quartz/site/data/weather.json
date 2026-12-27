@@ -1,1 +1,69 @@
-{}
+{
+ "updated": "2026-12-27T02:02-07:00",
+ "periods": [
+  {
+   "name": "Overnight",
+   "temp": 40,
+   "unit": "F",
+   "short": "Clear",
+   "wind": "WNW 0 to 5 mph",
+   "isDaytime": false
+  },
+  {
+   "name": "Sunday",
+   "temp": 64,
+   "unit": "F",
+   "short": "Sunny",
+   "wind": "NW 5 to 10 mph",
+   "isDaytime": true
+  },
+  {
+   "name": "Sunday Night",
+   "temp": 40,
+   "unit": "F",
+   "short": "Clear",
+   "wind": "N 5 mph",
+   "isDaytime": false
+  },
+  {
+   "name": "Monday",
+   "temp": 68,
+   "unit": "F",
+   "short": "Sunny",
+   "wind": "NE 0 to 5 mph",
+   "isDaytime": true
+  },
+  {
+   "name": "Monday Night",
+   "temp": 45,
+   "unit": "F",
+   "short": "Partly Cloudy",
+   "wind": "SE 0 to 5 mph",
+   "isDaytime": false
+  },
+  {
+   "name": "Tuesday",
+   "temp": 66,
+   "unit": "F",
+   "short": "Mostly Sunny",
+   "wind": "SSW 5 to 10 mph",
+   "isDaytime": true
+  },
+  {
+   "name": "Tuesday Night",
+   "temp": 45,
+   "unit": "F",
+   "short": "Mostly Cloudy",
+   "wind": "SSE 5 mph",
+   "isDaytime": false
+  },
+  {
+   "name": "Wednesday",
+   "temp": 68,
+   "unit": "F",
+   "short": "Mostly Sunny",
+   "wind": "SSE 5 to 10 mph",
+   "isDaytime": true
+  }
+ ]
+}
