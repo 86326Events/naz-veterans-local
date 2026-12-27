@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:56-07:00",
+ "updated": "2026-12-27T01:57-07:00",
  "items": [
   {
    "date": "2027-01-20",
@@ -34,7 +34,7 @@
   {
    "date": "2027-01-27",
    "title": "Women Veterans Resource Day (Quartzsite)",
-   "town": "",
+   "town": "Quartzsite",
    "start": "09:00",
    "end": "15:00",
    "place": "VFW Post 769, 305 N Central Blvd",
@@ -50,16 +50,6 @@
    "place": "VFW Post 7060, 516 S. Hopi Avenue",
    "url": "https://www.va.gov/northern-arizona-health-care/events/93680/",
    "source": "Northern Arizona VA"
-  },
-  {
-   "date": "2027-02-04",
-   "title": "Parker Veteran StandDown",
-   "town": "Parker",
-   "start": "10:00",
-   "end": "14:00",
-   "place": "VFW Post 7061, 516 South Hopi Ave",
-   "url": "https://connectveterans.org/event/parker-veteran-standdown/",
-   "source": "Be Connected"
   }
  ]
 }
