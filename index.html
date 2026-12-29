@@ -508,4 +508,5 @@ if(ev?.items){let c=0;for(const x of ev.items){if(!x.title||!day.test(x.date)||x
 const e=[x.date,x.title,town,x.source=='Northern Arizona VA'?'VA events':'Benefits',st,tm(x.end),x.place||'','From '+x.source+'. Check the link before you go.',x.url];up.push(e);real.push(e);c++}
 if(c){const o=(a,b)=>(a[0]+a[4]).localeCompare(b[0]+b[4]),t=$('f-town').value,k=$('f-type').value;up.sort(o);real.sort(o);head();$('f-town').value=t;$('f-type').value=k;list()}
 $('fresh').textContent='VA and Be Connected events checked automatically '+at(ev.updated)+'. Other events last checked by hand December 27, 2026.'}})();
-}</script></body></html>
+}</script><script src="season-theme.js" data-site="nazv" defer></script>
+</body></html>
